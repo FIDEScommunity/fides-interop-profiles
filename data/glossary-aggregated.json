@@ -1,6 +1,6 @@
 {
-  "version": "1.18.0",
-  "generatedAt": "2026-12-03T08:08:10.980Z",
+  "version": "1.18.1",
+  "generatedAt": "2026-12-03T08:27:42.843Z",
   "terms": [
     {
       "id": "access-certificate",
@@ -836,8 +836,8 @@
       "id": "digital-travel-credential",
       "key": "Digital Travel Credential",
       "name": "Digital Travel Credential",
-      "description": "An ICAO specification for a digital representation of the data of a travel document, such as a passport, that can be carried in a wallet and used at border control.",
-      "url": "",
+      "description": "A specification from ICAO for a digital version of the data of a travel document, such as a passport. A Digital Travel Credential consists of a Virtual Component, a file that can be stored on any medium, and optionally a Physical Component linked to it. It is used for border control and travel.",
+      "url": "https://www.icao.int/sites/default/files/TRIP/Publications/Digital-Travel-Credentials-DTC.pdf",
       "aliases": [
         "DTC",
         "ICAO DTC"
@@ -2322,8 +2322,8 @@
       "id": "qualified-electronic-ledger",
       "key": "Qualified Electronic Ledger",
       "name": "Qualified Electronic Ledger",
-      "description": "A qualified trust service introduced by the European Digital Identity Regulation that records data in a tamper-resistant way, with a unique, sequential and chronological ordering and integrity of the records.",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj",
+      "description": "A qualified trust service under the European Digital Identity Regulation: an electronic ledger, that is a sequence of electronic data records that ensures their integrity and the accuracy of their chronological ordering, provided by a Qualified Trust Service Provider. It establishes the origin of the records, ensures their unique sequential chronological ordering and makes any later change to the data immediately detectable.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18/eng",
       "aliases": [],
       "letter": "Q"
     },
