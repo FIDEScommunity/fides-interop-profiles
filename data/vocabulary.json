@@ -1,27 +1,31 @@
 {
   "$schema": "https://fides.community/schemas/vocabulary/v1",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "terms": {
     "type": {
-      "description": "Wallet type: designed for individual users (personal) or for organizations to manage credentials (organizational)."
+      "description": "Wallet type: designed for individual users (personal) or for organizations to manage credentials (organizational).",
+      "hidden": true
     },
     "personal": {
-      "description": "Wallet for individuals to store and present their own credentials, such as ID cards or diplomas."
+      "description": "Wallet for individuals to store and present their own credentials, such as ID cards or diplomas.",
+      "hidden": true
     },
     "organizational": {
-      "description": "Wallet for businesses and organizations to issue, hold, or verify credentials in professional contexts. Filter value for organizational/business wallets; see also Organizational Wallet and European Business Wallet."
+      "description": "Wallet for businesses and organizations to issue, hold, or verify credentials in professional contexts. Filter value for organizational/business wallets; see also Organizational Wallet and European Business Wallet.",
+      "hidden": true
     },
     "capabilities": {
-      "description": "What business wallets can do: store credentials (holder), issue new credentials (issuer), or verify credentials from others (verifier)."
+      "description": "What business wallets can do: store credentials (holder), issue new credentials (issuer), or verify credentials from others (verifier).",
+      "hidden": true
     },
     "holder": {
-      "description": "Can store and present credentials to verifiers (holder role). The holder is the person or organization that keeps the credentials and decides what to share."
+      "description": "The person or organization that receives credentials, keeps them in a wallet and decides when and what to present to a verifier. In the EUDI Wallet context the holder is the wallet user."
     },
     "issuer": {
-      "description": "Can create and issue new credentials to users or businesses (issuer role). The issuer is the source that signs those credentials."
+      "description": "The party that creates a credential, signs it and provides it to a holder, so that others can check who vouches for the information. In the EUDI Wallet context, PID Providers and Attestation Providers are issuers."
     },
     "verifier": {
-      "description": "Can request and verify credentials presented by holders (verifier role). Verification checks the issuer's signature, so the verifier does not need to query the issuer when the credential is presented. See also Relying Party."
+      "description": "A party that requests a credential or presentation from a holder and checks it: the issuer's signature, that the credential belongs to the presenting holder and, where applicable, its validity and status. The verifier is not always the same party as the relying party. See also Relying Party."
     },
     "interopProfile": {
       "description": "Interoperability profiles define choices within existing standards and protocols that ensure wallets, issuers, and verifiers work together seamlessly across different implementations. Compare them on the FIDES Interop Profiles page: https://fides.community/community-tools/interop-profiles/"
@@ -44,11 +48,12 @@
     "swiyu v0": {
       "description": "Swiss national digital identity interoperability profile (public beta) for SD-JWT VC credentials using OpenID4VCI and OpenID4VP. Published by the swiyu (Swiss e-ID) programme. Compare it on the FIDES Interop Profiles page: https://fides.community/community-tools/interop-profiles/",
       "aliases": [
-        "Swiyu beta",
-        "swiyu Interoperability Profile",
+        "swiyu v0",
+        "swiyu beta",
         "swiyu profile"
       ],
-      "url": "https://swiyu-admin-ch.github.io/specifications/introduction/"
+      "url": "https://swiyu-admin-ch.github.io/specifications/introduction/",
+      "title": "swiyu Interoperability Profile"
     },
     "HAIP v1": {
       "description": "OpenID Foundation profile of OpenID4VCI 1.0 and OpenID4VP 1.0 for high-assurance exchange of SD-JWT VC and ISO mdoc, with at least one of those formats required. The EUDI Wallet uses it for issuance and remote presentation; ecosystem rules that HAIP leaves open are set in the EUDI Wallet ARF. Compare it on the FIDES Interop Profiles page: https://fides.community/community-tools/interop-profiles/",
@@ -59,43 +64,55 @@
       "url": "https://eudi.dev/3.0.0/main/"
     },
     "availability": {
-      "description": "Whether the wallet is generally available to users or still in development."
+      "description": "Whether the wallet is generally available to users or still in development.",
+      "hidden": true
     },
     "provider": {
-      "description": "Whether the wallet or service is provided by government or private sector."
+      "description": "Whether the wallet or service is provided by government or private sector.",
+      "hidden": true
     },
     "platform": {
-      "description": "Operating system or environment the wallet runs on (e.g. iOS (iPhone), Android, Web)."
+      "description": "Operating system or environment the wallet runs on (e.g. iOS (iPhone), Android, Web).",
+      "hidden": true
     },
     "country": {
-      "description": "Country where the provider is based."
+      "description": "Country where the provider is based.",
+      "hidden": true
     },
     "readiness": {
-      "description": "Maturity or deployment stage of the relying party website (e.g. production, pilot)."
+      "description": "Maturity or deployment stage of the relying party website (e.g. production, pilot).",
+      "hidden": true
     },
     "interactionMode": {
-      "description": "Determines how the holder interacts with the verifier."
+      "description": "Determines how the holder interacts with the verifier.",
+      "hidden": true
     },
     "proximity": {
-      "description": "The Proximity Flow is used when the user and their device are physically near the Relying Party."
+      "description": "The flow in which the user and their device are physically near the Relying Party, so the credential is presented locally (for example over NFC or Bluetooth).",
+      "title": "Proximity flow"
     },
     "remote": {
-      "description": "The Remote Flow is used when the user and the Relying Party are in different locations, and the interaction happens over the internet."
+      "description": "The flow in which the user and the Relying Party are in different places and the credential is presented over the internet.",
+      "title": "Remote flow"
     },
     "both": {
-      "description": "The Relying Party supports both the Proximity Flow and the Remote Flow (user and device physically near the RP in some scenarios, and interaction over the internet from different locations in others)."
+      "description": "The Relying Party supports both the Proximity Flow and the Remote Flow (user and device physically near the RP in some scenarios, and interaction over the internet from different locations in others).",
+      "hidden": true
     },
     "supportedWallet": {
-      "description": "Wallets that the relying party website has been tested with or supports."
+      "description": "Wallets that the relying party website has been tested with or supports.",
+      "hidden": true
     },
     "sector": {
-      "description": "Industry or domain. For relying parties: where the service operates. For credential types: which vertical the credential mainly applies to."
+      "description": "Industry or domain. For relying parties: where the service operates. For credential types: which vertical the credential mainly applies to.",
+      "hidden": true
     },
     "credentialFormat": {
       "description": "The technical format in which credentials are encoded. Different formats support different features like selective disclosure, privacy protection, or compatibility with specific standards."
     },
     "vcFormat": {
-      "description": "The technical format in which credentials are encoded. Different formats support different features like selective disclosure, privacy protection, or compatibility with specific standards."
+      "description": "The technical format in which credentials are encoded. Different formats support different features like selective disclosure, privacy protection, or compatibility with specific standards.",
+      "duplicateOf": "credentialFormat"
     },
     "SD-JWT-VC": {
       "description": "IETF SD-JWT-based verifiable credential format allowing holders to selectively reveal only necessary claims using salted hashes; builds on the core Selective Disclosure JWT (SD-JWT) specification.",
@@ -124,7 +141,8 @@
       "description": "W3C VC format supporting rich semantic data with linked data capabilities."
     },
     "issuanceProtocol": {
-      "description": "The protocol used to issue credentials from an issuer to a wallet. Defines how authentication, credential request, and delivery work."
+      "description": "The protocol used to issue credentials from an issuer to a wallet. Defines how authentication, credential request, and delivery work.",
+      "hidden": true
     },
     "OpenID4VCI": {
       "description": "OpenID-based protocol for securely issuing credentials to wallets.",
@@ -146,10 +164,12 @@
       "url": "https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"
     },
     "identifiers": {
-      "description": "Methods for identifying issuers, holders, and verifiers in credential exchanges. Includes decentralized identifiers (DIDs), HTTPS URLs, OAuth client IDs, and X.509 certificates."
+      "description": "Methods for identifying issuers, holders, and verifiers in credential exchanges. Includes decentralized identifiers (DIDs), HTTPS URLs, OAuth client IDs, and X.509 certificates.",
+      "hidden": true
     },
     "keyStorage": {
-      "description": "Where cryptographic keys are stored: in secure hardware (like TPM or secure enclave) or in software (encrypted storage)."
+      "description": "Where cryptographic keys are stored: in secure hardware (like TPM or secure enclave) or in software (encrypted storage).",
+      "hidden": true
     },
     "secureEnclaveIos": {
       "description": "Apple’s dedicated coprocessor for storing keys and performing crypto operations on iOS devices."
@@ -158,7 +178,8 @@
       "description": "Android’s hardware-backed Keystore (StrongBox Keymaster) for key storage on supported devices."
     },
     "softwareKeyStorage": {
-      "description": "Keys stored in software (e.g. encrypted storage), without dedicated hardware protection."
+      "description": "Keys stored in software (e.g. encrypted storage), without dedicated hardware protection.",
+      "hidden": true
     },
     "hsm": {
       "description": "Hardware Security Module; dedicated hardware for key storage and cryptographic operations, often used in servers."
@@ -167,7 +188,8 @@
       "description": "Trusted Execution Environment; isolated area in the processor for running sensitive code and storing keys."
     },
     "signingAlgorithm": {
-      "description": "Cryptographic algorithms used to sign credentials and presentations, ensuring authenticity and integrity."
+      "description": "Cryptographic algorithms used to sign credentials and presentations, ensuring authenticity and integrity.",
+      "title": "Signing Algorithm"
     },
     "credentialStatus": {
       "description": "How the validity of credentials is checked: whether they are revoked, suspended, or still valid. Different methods use different technical approaches."
@@ -175,7 +197,8 @@
     "eidasTrustServices": {
       "description": "Qualified trust services under eIDAS that a wallet may integrate with or rely on through Qualified Trust Service Providers (QTSPs).",
       "title": "eIDAS Trust Services",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910"
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
+      "hidden": true
     },
     "QESig": {
       "description": "Qualified electronic signature certificate — a QTSP-issued certificate enabling legally binding electronic signatures by natural persons.",
@@ -232,7 +255,7 @@
       ]
     },
     "QVal": {
-      "description": "Qualified validation service — verifies whether an electronic signature or seal is valid at a given time.",
+      "description": "Qualified validation service: verifies whether an electronic signature or seal is valid at a given time.",
       "title": "Qualified Validation Service",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
@@ -241,7 +264,7 @@
       ]
     },
     "QPres": {
-      "description": "Qualified preservation service — maintains the integrity and readability of qualified electronic signatures or seals over time.",
+      "description": "Qualified preservation service: maintains the integrity and readability of qualified electronic signatures or seals over time.",
       "title": "Qualified Preservation Service",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
@@ -250,40 +273,44 @@
       ]
     },
     "QPresSeal": {
-      "description": "Qualified preservation service for electronic seals.",
+      "description": "Qualified preservation service: maintains the integrity and readability of qualified electronic signatures or seals over time.",
       "title": "Qualified Preservation Service for Electronic Seals",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
         "QPresSeal",
         "Q_PRES_ESEAL"
-      ]
+      ],
+      "duplicateOf": "QPres"
     },
     "QPresSig": {
-      "description": "Qualified preservation service for electronic signatures.",
+      "description": "Qualified preservation service: maintains the integrity and readability of qualified electronic signatures or seals over time.",
       "title": "Qualified Preservation Service for Electronic Signatures",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
         "QPresSig",
         "Q_PRES_ESIG"
-      ]
+      ],
+      "duplicateOf": "QPres"
     },
     "QValSeal": {
-      "description": "Qualified validation service for electronic seals.",
+      "description": "Qualified validation service: verifies whether an electronic signature or seal is valid at a given time.",
       "title": "Qualified Validation Service for Electronic Seals",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
         "QValSeal",
         "Q_VAL_ESEAL"
-      ]
+      ],
+      "duplicateOf": "QVal"
     },
     "QValSig": {
-      "description": "Qualified validation service for electronic signatures.",
+      "description": "Qualified validation service: verifies whether an electronic signature or seal is valid at a given time.",
       "title": "Qualified Validation Service for Electronic Signatures",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910",
       "aliases": [
         "QValSig",
         "Q_VAL_ESIG"
-      ]
+      ],
+      "duplicateOf": "QVal"
     },
     "QRemSeal": {
       "description": "Qualified management of remote seal creation devices — cloud or server-based qualified seal creation under QTSP supervision.",
@@ -312,22 +339,28 @@
       "duplicateOf": "Qualified Electronic Attestation of Attributes"
     },
     "license": {
-      "description": "Software license type: open source (publicly available code) or proprietary (closed source)."
+      "description": "Software license type: open source (publicly available code) or proprietary (closed source).",
+      "hidden": true
     },
     "openSource": {
-      "description": "Source code is publicly available; licensing (e.g. Apache, MIT) defines use and distribution."
+      "description": "Source code is publicly available; licensing (e.g. Apache, MIT) defines use and distribution.",
+      "hidden": true
     },
     "proprietary": {
-      "description": "Closed-source software; the vendor retains full control over the code and distribution."
+      "description": "Closed-source software; the vendor retains full control over the code and distribution.",
+      "hidden": true
     },
     "remotePresentationProtocol": {
-      "description": "Protocol for remote (online) presentation of credentials, enabling verification over the internet without physical proximity."
+      "description": "Protocol for remote (online) presentation of credentials, enabling verification over the internet without physical proximity.",
+      "hidden": true
     },
     "signatureScheme": {
-      "description": "Signature encoding format: JOSE (JSON-based for web) or COSE (binary CBOR for constrained environments like embedded systems)."
+      "description": "Signature encoding format: JOSE (JSON-based for web) or COSE (binary CBOR for constrained environments like embedded systems).",
+      "hidden": true
     },
     "signatureAlgorithm": {
-      "description": "Cryptographic algorithm used for signing credentials in this interoperability profile."
+      "description": "Cryptographic algorithms used to sign credentials and presentations, ensuring authenticity and integrity.",
+      "duplicateOf": "signingAlgorithm"
     },
     "iso18013_5": {
       "description": "International standard for mobile driver's licenses with device retrieval (local presentation).",
@@ -345,10 +378,12 @@
       "duplicateOf": "vcdm_2_0"
     },
     "jwtValidity": {
-      "description": "Credential status determined by JWT expiration timestamp."
+      "description": "Credential status determined by JWT expiration timestamp.",
+      "hidden": true
     },
     "pkiCertValidity": {
-      "description": "Credential status verified through X.509 certificate validity periods."
+      "description": "Credential status verified through X.509 certificate validity periods.",
+      "hidden": true
     },
     "ietfTokenStatusList": {
       "description": "IETF mechanism for representing revocation and suspension status of credentials using token status lists; commonly used with SD-JWT VC credentials.",
@@ -376,10 +411,12 @@
       "description": "DID method for the European Blockchain Services Infrastructure; used in EU digital identity contexts."
     },
     "httpsIss": {
-      "description": "Issuer identified by HTTPS URL; credential issuer metadata and public keys retrieved from a web endpoint."
+      "description": "Issuer identified by HTTPS URL; credential issuer metadata and public keys retrieved from a web endpoint.",
+      "hidden": true
     },
     "openidClientId": {
-      "description": "OAuth 2.0 client identifier used in OpenID4VC flows to identify wallets and applications in authorization."
+      "description": "OAuth 2.0 client identifier used in OpenID4VC flows to identify wallets and applications in authorization.",
+      "hidden": true
     },
     "x509Certificate": {
       "description": "PKI certificate binding an identity to a public key; enables trust through established certificate chains.",
@@ -448,47 +485,56 @@
       "description": "W3C status list encoding for revocation and suspension; used with Verifiable Credentials."
     },
     "W3C Verifiable Credentials Status List v2021": {
-      "description": "Standard status list format for checking revocation and suspension of W3C credentials."
+      "description": "W3C status list encoding for revocation and suspension; used with Verifiable Credentials.",
+      "duplicateOf": "StatusList2021"
     },
     "documentIdentifiers": {
-      "description": "Document identifiers define which standardized document types this organization can exchange (e.g. invoice, credit note, order). Defined by national, international, or domain-specific standards, these machine-readable identifiers enable systems to recognize and process the documents correctly. Examples include Peppol UBL Invoice and Credit Note 2.0, and UN/CEFACT Cross Industry Invoice and Credit Note (D22A)."
+      "description": "Document identifiers define which standardized document types this organization can exchange (e.g. invoice, credit note, order). Defined by national, international, or domain-specific standards, these machine-readable identifiers enable systems to recognize and process the documents correctly. Examples include Peppol UBL Invoice and Credit Note 2.0, and UN/CEFACT Cross Industry Invoice and Credit Note (D22A).",
+      "hidden": true
     },
     "processIdentifiers": {
-      "description": "While document identifiers define which document types this organization can exchange, process identifiers define how this organization processes and exchanges those documents. They represent standardized workflows that define how documents are handled and how messages are sequenced. Examples include Peppol BIS Billing 3.0 (used for invoices and credit notes), Peppol BIS Order 3.0, and UN/CEFACT Buy-Ship-Pay workflows."
+      "description": "While document identifiers define which document types this organization can exchange, process identifiers define how this organization processes and exchanges those documents. They represent standardized workflows that define how documents are handled and how messages are sequenced. Examples include Peppol BIS Billing 3.0 (used for invoices and credit notes), Peppol BIS Order 3.0, and UN/CEFACT Buy-Ship-Pay workflows.",
+      "hidden": true
     },
     "ecosystem": {
       "description": "A broad interoperability or policy context a credential type is associated with (for example the EUDI Wallet ecosystem, UN/CEFACT trade data, or Gaia-X). Used to discover credentials that fit a given stack or programme."
     },
     "eudi_wallet": {
-      "description": "European Digital Identity Wallet context: credential types aligned with the EU Digital Identity Wallet framework and related specifications.",
-      "title": "EUDI Wallet Ecosystem"
+      "description": "A digital wallet under the European Digital Identity Regulation for a natural person, a legal person, or a natural person representing another person, used to store, manage, and share identity data, attributes, and credentials.",
+      "title": "EUDI Wallet Ecosystem",
+      "duplicateOf": "European Digital Identity Wallet"
     },
     "uncefact": {
-      "description": "UN/CEFACT and related trade and supply-chain data exchange contexts, including the UN Transparency Protocol (UNTP) and cross-border trade credentials.",
+      "description": "United Nations Centre for Trade Facilitation and Electronic Business; develops standards for cross-border trade data exchange, including the UN Transparency Protocol (UNTP).",
       "title": "UN/CEFACT Ecosystem",
       "aliases": [
         "UNTP ecosystem"
-      ]
+      ],
+      "duplicateOf": "UN/CEFACT"
     },
     "gaia_x": {
-      "description": "Gaia-X and federated data infrastructure contexts where credentials may describe trust, compliance, or data space participation. See also Gaia-X (glossary).",
+      "description": "A European initiative for federated, interoperable data infrastructure where participants exchange data and services under common trust rules using verifiable credentials.",
       "title": "Gaia-X Ecosystem",
       "aliases": [
         "GaiaX ecosystem"
-      ]
+      ],
+      "duplicateOf": "Gaia-X"
     },
     "open_badges": {
-      "description": "Open Badges and open recognition ecosystems for education, training, and achievement credentials. See also Open Badges 3.0 and Comprehensive Learner Record (CLR)."
+      "description": "Open Badges and open recognition ecosystems for education, training, and achievement credentials. See also Open Badges 3.0 and Comprehensive Learner Record (CLR).",
+      "hidden": true
     },
     "iso_mdl": {
-      "description": "ISO mobile document (mDL / mdoc) ecosystem: credentials based on ISO/IEC 18013-5 and related standards.",
-      "title": "ISO mDL Ecosystem"
+      "description": "ISO (18013-5) binary (CBOR) format for mobile documents with strong authentication and selective disclosure, including presentation when the holder and verifier are offline. See also Mobile Driving Licence Credential for the mDL use case.",
+      "title": "ISO mDL Ecosystem",
+      "duplicateOf": "mDL/mDoc"
     },
     "india_stack": {
       "description": "India Stack and related national digital infrastructure contexts where verifiable credentials are used. See also Aadhaar and UIDAI.",
       "aliases": [
         "IndiaStack"
-      ]
+      ],
+      "hidden": true
     },
     "swiyu": {
       "description": "Swiss national digital identity programme (swiyu) and credential ecosystem, including the Beta-ID credential and swiyu interoperability profile.",
@@ -500,108 +546,140 @@
       "url": "https://www.eid.admin.ch/"
     },
     "vlei": {
-      "description": "GLEIF verifiable Legal Entity Identifier ecosystem using ACDC credentials to represent organizations, roles, and engagement context.",
+      "description": "A digitally verifiable representation of a Legal Entity Identifier (LEI) and related organizational roles, issued under the GLEIF vLEI ecosystem using ACDC credentials.",
       "aliases": [
         "vLEI ecosystem",
         "verifiable LEI ecosystem"
       ],
-      "url": "https://www.gleif.org/en/organizational-identity/lei-vlei/the-verifiable-lei-vlei"
+      "url": "https://www.gleif.org/en/organizational-identity/lei-vlei/the-verifiable-lei-vlei",
+      "duplicateOf": "verifiable LEI"
     },
     "credentialTheme": {
-      "description": "Cross-sector use-case themes for discovering credential types (for example identity, payments, or trade documents). Themes complement sector and ecosystem tags and describe why a credential might be used, not only which industry it belongs to."
+      "description": "Cross-sector use-case themes for discovering credential types (for example identity, payments, or trade documents). Themes complement sector and ecosystem tags and describe why a credential might be used, not only which industry it belongs to.",
+      "hidden": true
     },
     "person_identity": {
-      "description": "Credentials about natural-person identity, attributes, or eligibility (for example PID, age verification, or health identifiers)."
+      "description": "Credentials about natural-person identity, attributes, or eligibility (for example PID, age verification, or health identifiers).",
+      "hidden": true
     },
     "organizational_identity": {
-      "description": "Credentials about organizations: legal identity, roles, registrations, VAT, or business identifiers."
+      "description": "Credentials about organizations: legal identity, roles, registrations, VAT, or business identifiers.",
+      "hidden": true
     },
     "payments": {
-      "description": "Credentials supporting payment use cases (for example IBAN attestations, loyalty, or payment-wallet-related proofs)."
+      "description": "Credentials supporting payment use cases (for example IBAN attestations, loyalty, or payment-wallet-related proofs).",
+      "hidden": true
     },
     "compliance_reporting": {
-      "description": "Credentials used for regulatory compliance, tax, customs, conformity, or official reporting workflows."
+      "description": "Credentials used for regulatory compliance, tax, customs, conformity, or official reporting workflows.",
+      "hidden": true
     },
     "trade_documents": {
-      "description": "Credentials representing trade and logistics documents such as invoices, bills of lading, or purchase orders."
+      "description": "Credentials representing trade and logistics documents such as invoices, bills of lading, or purchase orders.",
+      "hidden": true
     },
     "digital_product_passports": {
-      "description": "Credentials linked to product passports, sustainability, or supply-chain traceability. Includes UNTP Digital Product Passports (verifiable credentials) as well as EU regulatory DPP contexts."
+      "description": "Credentials linked to product passports, sustainability, or supply-chain traceability. Includes UNTP Digital Product Passports (verifiable credentials) as well as EU regulatory DPP contexts.",
+      "hidden": true
     },
     "dataspaces": {
-      "description": "Credentials used in data space, federation, or trusted data sharing scenarios beyond a single application."
+      "description": "Credentials used in data space, federation, or trusted data sharing scenarios beyond a single application.",
+      "hidden": true
     },
     "agentic_ai": {
-      "description": "Credentials intended for agentic AI or automated agent contexts (for example machine-readable delegation or service identity). Rare in current catalogs; reserved for emerging use cases."
+      "description": "Credentials intended for agentic AI or automated agent contexts (for example machine-readable delegation or service identity). Rare in current catalogs; reserved for emerging use cases.",
+      "hidden": true
     },
     "public_sector": {
-      "description": "Government and public administration: public services, e-government, and official issuers."
+      "description": "Government and public administration: public services, e-government, and official issuers.",
+      "hidden": true
     },
     "finance": {
-      "description": "Banking, insurance, payments, and financial services."
+      "description": "Banking, insurance, payments, and financial services.",
+      "hidden": true
     },
     "trade": {
-      "description": "International and domestic trade, commerce, and marketplaces."
+      "description": "International and domestic trade, commerce, and marketplaces.",
+      "hidden": true
     },
     "supply_chain": {
-      "description": "Logistics, sourcing, traceability, and end-to-end supply chain operations."
+      "description": "Logistics, sourcing, traceability, and end-to-end supply chain operations.",
+      "hidden": true
     },
     "manufacturing": {
-      "description": "Production, industrial goods, and factory-related processes."
+      "description": "Production, industrial goods, and factory-related processes.",
+      "hidden": true
     },
     "energy": {
-      "description": "Utilities, power, renewables, and energy markets."
+      "description": "Utilities, power, renewables, and energy markets.",
+      "hidden": true
     },
     "agriculture": {
-      "description": "Farming, agrifood production, and rural economy."
+      "description": "Farming, agrifood production, and rural economy.",
+      "hidden": true
     },
     "food": {
-      "description": "Food safety, labeling, retail food, and agrifood distribution."
+      "description": "Food safety, labeling, retail food, and agrifood distribution.",
+      "hidden": true
     },
     "retail": {
-      "description": "Consumer retail, e-commerce, and point-of-sale contexts."
+      "description": "Consumer retail, e-commerce, and point-of-sale contexts.",
+      "hidden": true
     },
     "healthcare": {
-      "description": "Health services, medical records, and patient-related credentials where applicable."
+      "description": "Health services, medical records, and patient-related credentials where applicable.",
+      "hidden": true
     },
     "construction": {
-      "description": "Built environment, construction sites, and infrastructure projects."
+      "description": "Built environment, construction sites, and infrastructure projects.",
+      "hidden": true
     },
     "mobility": {
-      "description": "Transport, automotive, maritime, aviation, and traveller-related use cases."
+      "description": "Transport, automotive, maritime, aviation, and traveller-related use cases.",
+      "hidden": true
     },
     "digital": {
-      "description": "Digital services, ICT, and online platforms when no more specific sector applies."
+      "description": "Digital services, ICT, and online platforms when no more specific sector applies.",
+      "hidden": true
     },
     "education": {
-      "description": "Schools, universities, training providers, and qualifications. As a sector tag it classifies the credential’s industry; as a theme tag it highlights education-related use cases (for example diplomas or student ID)."
+      "description": "Schools, universities, training providers, and qualifications. As a sector tag it classifies the credential’s industry; as a theme tag it highlights education-related use cases (for example diplomas or student ID).",
+      "hidden": true
     },
     "subjectType": {
-      "description": "The type of entity the credential is issued about: person, organization, product, dataset, software, or document."
+      "description": "The type of entity the credential is issued about: person, organization, product, dataset, software, or document.",
+      "hidden": true
     },
     "Person": {
-      "description": "The credential is issued about a natural person (individual human being)."
+      "description": "The credential is issued about a natural person (individual human being).",
+      "hidden": true
     },
     "Organization": {
-      "description": "The credential is issued about a legal entity such as a company, association, or government body."
+      "description": "The credential is issued about a legal entity such as a company, association, or government body.",
+      "hidden": true
     },
     "Product": {
-      "description": "The credential is issued about a physical or digital product."
+      "description": "The credential is issued about a physical or digital product.",
+      "hidden": true
     },
     "Dataset": {
-      "description": "The credential is issued about a dataset or data collection."
+      "description": "The credential is issued about a dataset or data collection.",
+      "hidden": true
     },
     "Software": {
-      "description": "The credential is issued about a software application or system."
+      "description": "The credential is issued about a software application or system.",
+      "hidden": true
     },
     "Document": {
-      "description": "The credential is issued about a document or formal record."
+      "description": "The credential is issued about a document or formal record.",
+      "hidden": true
     },
     "authority": {
-      "description": "The organization or body responsible for defining and governing the credential type (schema, rules, and trust framework)."
+      "description": "An organization or body with recognised responsibility for defining, governing or overseeing something, such as a credential type with its schema and rules, or a trust framework."
     },
     "schemaType": {
-      "description": "The kind of formal specification used to define the credential's structure (for example JSON Schema or an ISO data model)."
+      "description": "The kind of formal specification used to define the credential's structure (for example JSON Schema or an ISO data model).",
+      "hidden": true
     },
     "sd_jwt_vc": {
       "description": "IETF SD-JWT-based verifiable credential format allowing holders to selectively reveal only necessary claims using salted hashes; builds on the core Selective Disclosure JWT (SD-JWT) specification.",
@@ -1138,7 +1216,7 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0910"
     },
     "Large Scale Pilot": {
-      "description": "An EU-funded pilot consortium testing EUDI Wallet use cases across Member States. Examples include the European Wallet Consortium (EWC) and POTENTIAL.",
+      "description": "An EU-funded pilot consortium testing EUDI Wallet use cases across Member States. Examples include POTENTIAL, the European Wallet Consortium (EWC), NOBID, DC4EU and APTITUDE.",
       "aliases": [
         "LSP"
       ],
@@ -1171,11 +1249,12 @@
       "url": "https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas"
     },
     "EBWOID": {
-      "description": "European Business Wallet Owner ID: a verifiable credential carrying an organization's identity attributes, issued via OpenID4VCI for use in European Business Wallet workflows.",
+      "description": "Identification data issued for an economic operator or public sector body that owns a European Business Wallet, used to verify identity and attributes in a business context.",
       "aliases": [
         "European Business Wallet Owner ID"
       ],
-      "url": "https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas"
+      "url": "https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas",
+      "duplicateOf": "European Business Wallet Owner Identification Data"
     },
     "European Unique Identifier": {
       "description": "A Union-wide unique identifier for companies and other legal entities, assigned under EU company law (Directive (EU) 2017/1132) or anti-money-laundering rules and used by the business registers interconnection systems. The European Commission's proposal for European Business Wallets would use it as the unique identifier of wallet owners where one has been attributed.",
@@ -1255,7 +1334,7 @@
       "url": "https://www.webuildconsortium.eu/"
     },
     "APTITUDE": {
-      "description": "An EU Large Scale Pilot consortium testing EUDI Wallet use cases in mobility, transport, and banking, including digital travel documents and strong authentication for digital payments.",
+      "description": "An EU Large Scale Pilot consortium, funded under the Digital Europe programme, that builds on the earlier pilots (NOBID, DC4EU, POTENTIAL and EWC) and tests EUDI Wallet use cases in digital travel credentials and border checks, hotel check-in, ticketing and boarding passes, mobile vehicle registration certificates, and payment and banking services.",
       "url": "https://aptitude.digital-identity-wallet.eu/"
     },
     "Single Digital Gateway": {
@@ -1409,7 +1488,8 @@
         "CoR",
         "Certificate of Residence credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/cor-mdoc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/cor-mdoc.schema.json",
+      "hidden": true
     },
     "Power of Representation": {
       "description": "An EUDI Wallet attestation documenting that a natural person is authorised to act on behalf of another person or organisation within defined limits. Not the same as a European Business Wallet Power of Attorney (PoA) or mandate.",
@@ -1426,7 +1506,8 @@
         "Health ID credential",
         "Health Identifier"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/hiid-sd-jwt-vc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/hiid-sd-jwt-vc.schema.json",
+      "hidden": true
     },
     "European Diploma": {
       "description": "A verifiable credential representing a formal educational qualification or diploma issued in an EU context, for use in EUDI Wallet education and employment flows.",
@@ -1435,7 +1516,8 @@
         "Diploma credential",
         "Learning Credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/diploma-vc-sd-jwt.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/diploma-vc-sd-jwt.schema.json",
+      "hidden": true
     },
     "Photo ID": {
       "description": "A verifiable credential carrying a holder's portrait and core identity attributes for visual identification, distinct from full PID or mDL credentials.",
@@ -1443,7 +1525,8 @@
         "PhotoID",
         "Photo ID credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu",
+      "hidden": true
     },
     "Age Verification Credential": {
       "description": "A verifiable credential used to prove that a holder meets a minimum age threshold without revealing full identity, common in age-restricted access scenarios.",
@@ -1451,14 +1534,16 @@
         "Proof of Age",
         "Age Verification"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/age-verification-mdoc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/age-verification-mdoc.schema.json",
+      "hidden": true
     },
     "IBAN Attestation": {
       "description": "A verifiable credential attesting a holder's International Bank Account Number (IBAN) and related account attributes for payment and financial onboarding use cases.",
       "aliases": [
         "IBAN credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/iban-sd-jwt-vc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/iban-sd-jwt-vc.schema.json",
+      "hidden": true
     },
     "Tax Number Attestation": {
       "description": "A verifiable credential attesting a holder's tax identification number as registered with the relevant tax authority.",
@@ -1466,14 +1551,16 @@
         "Tax Number credential",
         "Tax ID attestation"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/tax-sd-jwt-vc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/tax-sd-jwt-vc.schema.json",
+      "hidden": true
     },
     "Tax Residency Attestation": {
       "description": "A verifiable credential attesting a holder's tax residency status for cross-border tax and compliance workflows.",
       "aliases": [
         "Tax Residency credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/tax-residency-vc-sd-jwt.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/tax-residency-vc-sd-jwt.schema.json",
+      "hidden": true
     },
     "MSISDN Attestation": {
       "description": "A verifiable credential attesting a holder's mobile phone number (MSISDN) for identity binding, authentication, or contact verification.",
@@ -1481,7 +1568,8 @@
         "MSISDN credential",
         "Mobile phone number attestation"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/msisdn-sd-jwt-vc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/msisdn-sd-jwt-vc.schema.json",
+      "hidden": true
     },
     "Employee ID Credential": {
       "description": "A verifiable credential identifying an employee and their association with an employer, used in workforce and access-management scenarios.",
@@ -1490,7 +1578,8 @@
         "Employee attestation",
         "Employee credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/employee-mdoc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/employee-mdoc.schema.json",
+      "hidden": true
     },
     "Seafarer Credential": {
       "description": "A verifiable credential for maritime workers documenting seafarer identity, qualifications, or employment status in mobility and transport contexts.",
@@ -1498,7 +1587,8 @@
         "Seafarer attestation",
         "Seafarer ID credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/seafarer-mdoc.schema.json"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/eu/schemas/seafarer-mdoc.schema.json",
+      "hidden": true
     },
     "OpenID Connect": {
       "description": "An identity layer on top of OAuth 2.0; OpenID4VCI and OpenID4VP build on OpenID Connect patterns for wallet issuance and presentation flows.",
@@ -1566,12 +1656,12 @@
       "url": "https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"
     },
     "Transaction Code": {
-      "description": "A user-facing code in OpenID4VP that the holder confirms to approve a presentation, providing explicit consent before credentials are shared.",
+      "description": "A one-time code that the issuer gives the holder through a separate channel and that the holder enters in the wallet before a credential is issued, when the pre-authorized code flow of OpenID4VCI is used. It ties the issuance to the intended person and limits misuse of a leaked credential offer. In OpenID4VCI the parameter is called tx_code.",
       "aliases": [
         "Tx Code",
         "transaction code"
       ],
-      "url": "https://openid.net/specs/openid-4-verifiable-presentations-1_0.html"
+      "url": "https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html"
     },
     "ISO 18013-7": {
       "description": "ISO standard for remote presentation of mobile documents including mDL; extends ISO 18013-5 proximity flows for internet-based verification.",
@@ -1685,7 +1775,8 @@
         "Legal Registration Number Credential",
         "Gaia-X Terms and Conditions Credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/gx"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/gx",
+      "hidden": true
     },
     "Gaia-X Resource Credentials": {
       "description": "Gaia-X credential types describing federated assets and offerings: Resource, Service Offering, Data Resource, Physical Resource, and Software Resource credentials.",
@@ -1694,7 +1785,8 @@
         "Gaia-X Resource Credential",
         "Gaia-X Data Resource Credential"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/gx"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/gx",
+      "hidden": true
     },
     "European Wallet Consortium": {
       "description": "An EU Large Scale Pilot consortium that tested EUDI Wallet use cases and published pilot specifications, including the EWC v3 interoperability profile.",
@@ -1705,7 +1797,7 @@
       "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064565/LSP-EWC"
     },
     "POTENTIAL": {
-      "description": "An EU Large Scale Pilot consortium testing EUDI Wallet use cases in mobility, transport, and banking, including digital travel documents and strong authentication for digital payments.",
+      "description": "An EU Large Scale Pilot consortium (2023 to 2025) that tested EUDI Wallet use cases in eGovernment services, opening a bank account across borders, online SIM card registration, mobile driving licences, qualified electronic signatures and electronic prescriptions.",
       "aliases": [
         "POTENTIAL LSP"
       ],
@@ -1717,7 +1809,8 @@
         "Beta ID",
         "Beta-ID credential"
       ],
-      "url": "https://www.eid.admin.ch/"
+      "url": "https://www.eid.admin.ch/",
+      "hidden": true
     },
     "verifiable LEI": {
       "description": "A digitally verifiable representation of a Legal Entity Identifier (LEI) and related organizational roles, issued under the GLEIF vLEI ecosystem using ACDC credentials.",
@@ -1755,7 +1848,8 @@
         "Legal Entity vLEI",
         "Legal Entity vLEI Credential"
       ],
-      "url": "https://github.com/GLEIF-IT/vLEI-schema"
+      "url": "https://github.com/GLEIF-IT/vLEI-schema",
+      "hidden": true
     },
     "Official Organizational Role": {
       "description": "A vLEI credential linking a person to a formal role within a legal entity, such as CEO, director, or board member.",
@@ -1763,7 +1857,8 @@
         "OOR",
         "Official Organizational Role credential"
       ],
-      "url": "https://github.com/GLEIF-IT/vLEI-schema"
+      "url": "https://github.com/GLEIF-IT/vLEI-schema",
+      "hidden": true
     },
     "Engagement Context Role": {
       "description": "A vLEI credential expressing a context-specific business role in an engagement, such as supplier, buyer, customer, or auditor.",
@@ -1771,7 +1866,8 @@
         "ECR",
         "Engagement Context Role credential"
       ],
-      "url": "https://github.com/GLEIF-IT/vLEI-schema"
+      "url": "https://github.com/GLEIF-IT/vLEI-schema",
+      "hidden": true
     },
     "IATA Contactless Travel": {
       "description": "IATA programme for digital travel credentials and contactless passenger flows using ISO mdoc credentials such as boarding passes and booking orders.",
@@ -1788,7 +1884,8 @@
         "digital boarding pass",
         "boarding pass mdoc"
       ],
-      "url": "https://www.iata.org/en/programs/passenger/one-id/"
+      "url": "https://www.iata.org/en/programs/passenger/one-id/",
+      "hidden": true
     },
     "Booking Order Credential": {
       "description": "A digital travel credential representing a flight reservation or booking order in contactless travel scenarios.",
@@ -1796,7 +1893,8 @@
         "flight reservation credential",
         "booking order mdoc"
       ],
-      "url": "https://www.iata.org/en/programs/passenger/one-id/"
+      "url": "https://www.iata.org/en/programs/passenger/one-id/",
+      "hidden": true
     },
     "Mobile Driving Licence Credential": {
       "description": "An ISO/IEC 18013-5 mobile driving licence (mDL) credential carried as an MSO mdoc; used for identity and driving entitlement verification.",
@@ -1813,7 +1911,8 @@
         "mVRC",
         "vehicle registration mdoc"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/iso"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/iso",
+      "hidden": true
     },
     "Reservation Credential": {
       "description": "An ISO mobile document credential representing a reservation or booking entitlement, carried as an MSO mdoc.",
@@ -1821,7 +1920,8 @@
         "ISO reservation",
         "reservation mdoc"
       ],
-      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/iso"
+      "url": "https://github.com/FIDEScommunity/fides-credential-catalog/tree/main/community-catalogs/iso",
+      "hidden": true
     },
     "Aadhaar": {
       "description": "India's national digital identity programme; Aadhaar verifiable credentials are issued as ISO 18013-5 mdoc credentials under UIDAI.",
@@ -1829,7 +1929,8 @@
         "Aadhaar credential",
         "Aadhaar mdoc"
       ],
-      "url": "https://uidai.gov.in/en/ecosystem/authentication-devices-documents/seeding-documents/aadhaar-paperless-offline-e-kyc-xml.html"
+      "url": "https://uidai.gov.in/en/ecosystem/authentication-devices-documents/seeding-documents/aadhaar-paperless-offline-e-kyc-xml.html",
+      "hidden": true
     },
     "Unique Identification Authority of India": {
       "description": "The Indian government authority responsible for the Aadhaar identity system and related digital identity credentials.",
@@ -2033,69 +2134,90 @@
       "url": "https://untp.unece.org/docs/specification/DigitalTraceabilityEvents/"
     },
     "connectorFunctions": {
-      "description": "What a wallet connector lets applications do: issue credentials to wallets (issuer), verify credentials presented by wallets (verifier), or both."
+      "description": "What a wallet connector lets applications do: issue credentials to wallets (issuer), verify credentials presented by wallets (verifier), or both.",
+      "hidden": true
     },
     "deploymentModel": {
-      "description": "How customers run the connector: vendor-hosted in the cloud (SaaS), on their own infrastructure (on-premises), or a combination of both (hybrid)."
+      "description": "How customers run the connector: vendor-hosted in the cloud (SaaS), on their own infrastructure (on-premises), or a combination of both (hybrid).",
+      "hidden": true
     },
     "SaaS": {
-      "description": "Software as a service: the provider hosts and operates the connector in its own cloud, and customers integrate over the internet without running the software themselves."
+      "description": "Software as a service: the provider hosts and operates the connector in its own cloud, and customers integrate over the internet without running the software themselves.",
+      "hidden": true
     },
     "On-premises": {
-      "description": "The connector is installed and operated on the customer's own infrastructure or private cloud, so the customer controls hosting, updates and data location."
+      "description": "The connector is installed and operated on the customer's own infrastructure or private cloud, so the customer controls hosting, updates and data location.",
+      "hidden": true
     },
     "Hybrid deployment": {
-      "description": "A mix of hosted and self-operated components, for example a provider-hosted service combined with customer-hosted parts such as a gateway or key store."
+      "description": "A mix of hosted and self-operated components, for example a provider-hosted service combined with customer-hosted parts such as a gateway or key store.",
+      "hidden": true
     },
     "serviceModels": {
-      "description": "Whether the provider only delivers software, or also operates part of the credential flow as a managed service on behalf of the customer."
+      "description": "Whether the provider only delivers software, or also operates part of the credential flow as a managed service on behalf of the customer.",
+      "hidden": true
     },
     "Software only": {
-      "description": "The provider supplies the connector software or API. The customer operates the issuance or verification flow and remains responsible for it."
+      "description": "The provider supplies the connector software or API. The customer operates the issuance or verification flow and remains responsible for it.",
+      "hidden": true
     },
     "Managed verification": {
-      "description": "The provider runs credential verification as a service: it requests and checks credentials from wallets and returns the verified result to the customer's application."
+      "description": "The provider runs credential verification as a service: it requests and checks credentials from wallets and returns the verified result to the customer's application.",
+      "hidden": true
     },
     "Managed issuance": {
-      "description": "The provider runs credential issuance as a service: it issues credentials to wallets on the customer's behalf, under the customer's issuer identity."
+      "description": "The provider runs credential issuance as a service: it issues credentials to wallets on the customer's behalf, under the customer's issuer identity.",
+      "hidden": true
     },
     "backendIntegrations": {
-      "description": "How a customer's backend systems connect to the connector, for example through standard authentication protocols, an API, event callbacks or a server-side library."
+      "description": "How a customer's backend systems connect to the connector, for example through standard authentication protocols, an API, event callbacks or a server-side library.",
+      "hidden": true
     },
     "OIDC / OAuth 2.0": {
       "description": "Integration through OpenID Connect and OAuth 2.0: the application delegates issuance or verification to the connector and receives tokens or claims, much like with a regular identity provider. See also OpenID Connect and OAuth 2.0.",
-      "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "hidden": true
     },
     "SAML 2.0": {
       "description": "Integration through the SAML 2.0 federation standard (XML-based), so existing SAML-enabled applications can use the connector as an identity provider.",
-      "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+      "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf",
+      "hidden": true
     },
     "REST API": {
-      "description": "Integration through an HTTP API that follows REST conventions: the backend calls endpoints to start issuance or verification flows and to retrieve their results."
+      "description": "Integration through an HTTP API that follows REST conventions: the backend calls endpoints to start issuance or verification flows and to retrieve their results.",
+      "hidden": true
     },
     "Webhooks": {
-      "description": "Integration through HTTP callbacks: the connector sends events, such as credential issued or presentation verified, to an endpoint on the customer's backend."
+      "description": "Integration through HTTP callbacks: the connector sends events, such as credential issued or presentation verified, to an endpoint on the customer's backend.",
+      "hidden": true
     },
     "Server SDK": {
-      "description": "A server-side software library, for example for Java, .NET, Node.js or Python, that wraps the connector's API so a backend can integrate with less code."
+      "description": "A server-side software library, for example for Java, .NET, Node.js or Python, that wraps the connector's API so a backend can integrate with less code.",
+      "hidden": true
     },
     "frontendIntegrations": {
-      "description": "How the user-facing part of the flow is embedded in a customer's application or website."
+      "description": "How the user-facing part of the flow is embedded in a customer's application or website.",
+      "hidden": true
     },
     "Hosted UI (redirect)": {
-      "description": "The connector provides a ready-made page that it hosts. The application redirects the user there to complete issuance or verification, and the user is sent back afterwards."
+      "description": "The connector provides a ready-made page that it hosts. The application redirects the user there to complete issuance or verification, and the user is sent back afterwards.",
+      "hidden": true
     },
     "Headless API": {
-      "description": "No pre-built user interface: the application builds its own screens and drives the flow through the connector's API."
+      "description": "No pre-built user interface: the application builds its own screens and drives the flow through the connector's API.",
+      "hidden": true
     },
     "Frontend SDK": {
-      "description": "A client-side library, for example for JavaScript or mobile apps, that embeds the issuance or verification flow in the application's own frontend."
+      "description": "A client-side library, for example for JavaScript or mobile apps, that embeds the issuance or verification flow in the application's own frontend.",
+      "hidden": true
     },
     "Web component": {
-      "description": "A reusable, framework-independent HTML element that the application embeds in its pages to show the wallet interaction, for example a QR code or a button."
+      "description": "A reusable, framework-independent HTML element that the application embeds in its pages to show the wallet interaction, for example a QR code or a button.",
+      "hidden": true
     },
     "eidasRoles": {
-      "description": "Optional eIDAS-related roles the provider fulfils with this connector. Each role has prerequisites, such as the verifier function, a managed service model and the EUDI Wallet ARF interop profile."
+      "description": "Optional eIDAS-related roles the provider fulfils with this connector. Each role has prerequisites, such as the verifier function, a managed service model and the EUDI Wallet ARF interop profile.",
+      "hidden": true
     },
     "EAA Provider": {
       "description": "A provider that issues electronic attestations of attributes (EAA) that are not qualified, for use in EUDI Wallets.",
@@ -2106,22 +2228,27 @@
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
     },
     "certificateManagement": {
-      "description": "Who manages the certificates the connector uses in wallet interactions, such as access and seal certificates: the provider, the customer, or either."
+      "description": "Who manages the certificates the connector uses in wallet interactions, such as access and seal certificates: the provider, the customer, or either.",
+      "hidden": true
     },
     "Provider-managed certificates": {
-      "description": "The connector provider obtains, installs and renews the certificates on behalf of the customer."
+      "description": "The connector provider obtains, installs and renews the certificates on behalf of the customer.",
+      "hidden": true
     },
     "Customer-managed certificates": {
-      "description": "The customer obtains and renews its own certificates and configures them in the connector."
+      "description": "The customer obtains and renews its own certificates and configures them in the connector.",
+      "hidden": true
     },
     "Provider- or customer-managed certificates": {
-      "description": "Both models are supported: the provider can manage the certificates, or the customer can bring its own."
+      "description": "Both models are supported: the provider can manage the certificates, or the customer can bring its own.",
+      "hidden": true
     },
     "Business wallet offering": {
       "description": "This connector is part of the named business wallet suite. It is the issuer or verifier function of that wallet, not a separate product. The link opens the wallet in the catalog."
     },
     "connectorStatus": {
-      "description": "Maturity of the connector. In Development: still being built. Beta: available for early adopters and testing. Production: ready for live use. Deprecated: still listed but being phased out."
+      "description": "Maturity of the connector. In Development: still being built. Beta: available for early adopters and testing. Production: ready for live use. Deprecated: still listed but being phased out.",
+      "hidden": true
     },
     "Level of Assurance": {
       "description": "The degree of confidence in an electronic identification: low, substantial, or high. European Digital Identity Wallets are provided under an electronic identification scheme of assurance level high.",
@@ -2183,6 +2310,246 @@
       "aliases": [
         "werkidentiteit"
       ]
+    },
+    "NOBID": {
+      "description": "An EU Large Scale Pilot consortium that tested EUDI Wallet use cases in payments, including payment authorisation and cross-border banking, with Nordic and Baltic countries, Germany and Italy, and also education credentials, mobile driving licences and age checks.",
+      "aliases": [
+        "NOBID LSP"
+      ]
+    },
+    "DC4EU": {
+      "description": "An EU Large Scale Pilot consortium that tested EUDI Wallet use cases in education (diplomas and professional qualifications) and social security (Portable Document A1 and the European Health Insurance Card).",
+      "aliases": [
+        "DC4EU LSP"
+      ],
+      "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064520/LSP-DC4EU"
+    },
+    "Architecture and Reference Framework": {
+      "description": "The technical specification, developed by the European Commission with the Member States, that describes the architecture, components, roles and requirements of the EUDI Wallet ecosystem.",
+      "aliases": [
+        "ARF",
+        "EUDI ARF"
+      ],
+      "url": "https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework"
+    },
+    "EUDI Wallet Reference Implementation": {
+      "description": "Open-source software published by the European Commission and the Member States that implements the EUDI Wallet specifications. It serves as a reference for wallet providers and for testing interoperability.",
+      "aliases": [
+        "Reference Implementation"
+      ],
+      "url": "https://github.com/eu-digital-identity-wallet"
+    },
+    "Self-Sovereign Identity": {
+      "description": "An approach to digital identity in which people and organizations hold and control their own identity data and credentials, typically in a wallet, and share them directly with others without a central identity provider.",
+      "aliases": [
+        "SSI"
+      ]
+    },
+    "Trust Framework": {
+      "description": "A set of rules, policies, technical standards and governance processes that participants agree to follow so they can rely on each other's credentials and services."
+    },
+    "Trust Registry": {
+      "description": "A list or service that records who is authorised to issue or verify certain credentials, or which parties are trusted under a given trust framework, so that others can check this before they rely on an issuer or verifier.",
+      "aliases": [
+        "Trust registry"
+      ]
+    },
+    "Trust Service": {
+      "description": "An electronic service, defined in eIDAS, that consists of creating, verifying or validating electronic signatures, seals, timestamps and electronic registered delivery, of issuing certificates for website authentication or signatures, or of preserving these.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    "Trust Service Provider": {
+      "description": "A natural or legal person who provides one or more trust services, either as a qualified or as a non-qualified trust service provider.",
+      "aliases": [
+        "TSP"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    "Qualified Trust Service": {
+      "description": "A trust service that meets the applicable requirements of the eIDAS Regulation, is provided by a Qualified Trust Service Provider and is listed on a trusted list.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    "Electronic Identification": {
+      "description": "The process of using person identification data in electronic form that uniquely represents a natural or legal person, or a natural person representing another person.",
+      "aliases": [
+        "eID"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    "List of Trusted Lists": {
+      "description": "The list, published by the European Commission, that points to the trusted lists of all EU Member States so that the trust services in them can be found and validated.",
+      "aliases": [
+        "LOTL",
+        "EU LOTL"
+      ]
+    },
+    "Qualified Electronic Ledger": {
+      "description": "A qualified trust service introduced by the European Digital Identity Regulation that records data in a tamper-resistant way, with a unique, sequential and chronological ordering and integrity of the records.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj"
+    },
+    "Claim": {
+      "description": "A statement about a subject, such as a name or a date of birth, carried in a credential.",
+      "aliases": [
+        "Credential claim"
+      ],
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/"
+    },
+    "Revocation": {
+      "description": "The act by which an issuer or provider declares a credential no longer valid before it expires. Verifiers learn about it by checking a revocation or status mechanism, such as a status list."
+    },
+    "Suspension": {
+      "description": "A temporary invalidation of a credential that can be reversed later, unlike revocation."
+    },
+    "Data Minimisation": {
+      "description": "The principle in the GDPR that personal data must be adequate, relevant and limited to what is necessary for the purpose. Wallets support it through selective disclosure and zero-knowledge proofs.",
+      "aliases": [
+        "Data minimization"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    "Unlinkability": {
+      "description": "The property that different presentations of credentials cannot be linked to each other, or to the same holder, by verifiers or issuers, even when they share their records.",
+      "aliases": [
+        "Correlation",
+        "Linkability"
+      ]
+    },
+    "Custodial Wallet": {
+      "description": "A wallet in which the provider holds the keys or credentials on behalf of the user, so the provider can technically access or use them.",
+      "aliases": [
+        "Custodial wallet"
+      ]
+    },
+    "Non-Custodial Wallet": {
+      "description": "A wallet in which only the user controls the keys and credentials, so the provider cannot use them on the user's behalf.",
+      "aliases": [
+        "Non-custodial wallet",
+        "Self-custody wallet"
+      ]
+    },
+    "Interoperability": {
+      "description": "The ability of different wallets, issuers and verifiers to work together because they follow the same standards and make the same choices within them."
+    },
+    "Authentication": {
+      "description": "The process of verifying that a person or system is who or what it claims to be."
+    },
+    "Know Your Customer": {
+      "description": "The process by which a bank or other regulated organization verifies the identity of its customers and assesses risk, as part of its anti-money-laundering duties.",
+      "aliases": [
+        "KYC"
+      ]
+    },
+    "Remote Identity Proofing": {
+      "description": "Verifying a person's identity without physical presence, for example through checks of an identity document and biometrics.",
+      "aliases": [
+        "Remote identity verification"
+      ]
+    },
+    "JWT": {
+      "description": "JSON Web Token: a compact, URL-safe format for claims encoded as JSON that is signed (JWS) or encrypted. SD-JWT and JWT-VC build on it.",
+      "aliases": [
+        "JSON Web Token"
+      ],
+      "url": "https://www.rfc-editor.org/rfc/rfc7519"
+    },
+    "CBOR": {
+      "description": "Concise Binary Object Representation: a compact binary data format used by ISO mdoc and COSE.",
+      "aliases": [
+        "Concise Binary Object Representation"
+      ],
+      "url": "https://www.rfc-editor.org/rfc/rfc8949"
+    },
+    "DID Document": {
+      "description": "A document that describes the subject of a Decentralized Identifier: its public keys, authentication methods and service endpoints. It is retrieved by resolving the DID.",
+      "url": "https://www.w3.org/TR/did-core/"
+    },
+    "DID Method": {
+      "description": "A specification of how a Decentralized Identifier of a given type, such as did:web or did:key, is created, resolved, updated and deactivated.",
+      "aliases": [
+        "DID methods"
+      ],
+      "url": "https://www.w3.org/TR/did-core/"
+    },
+    "OpenID4VC": {
+      "description": "Umbrella name for the OpenID Foundation specifications for verifiable credentials, in particular OpenID4VCI for issuance and OpenID4VP for presentation.",
+      "aliases": [
+        "OID4VC"
+      ]
+    },
+    "Digital Travel Credential": {
+      "description": "An ICAO specification for a digital representation of the data of a travel document, such as a passport, that can be carried in a wallet and used at border control.",
+      "aliases": [
+        "DTC",
+        "ICAO DTC"
+      ]
+    },
+    "W3C": {
+      "description": "The World Wide Web Consortium, the standards body behind the Verifiable Credentials Data Model and Decentralized Identifiers.",
+      "aliases": [
+        "World Wide Web Consortium"
+      ],
+      "url": "https://www.w3.org/"
+    },
+    "IETF": {
+      "description": "The Internet Engineering Task Force, the standards body behind OAuth 2.0, JWT and SD-JWT.",
+      "aliases": [
+        "Internet Engineering Task Force"
+      ],
+      "url": "https://www.ietf.org/"
+    },
+    "ETSI": {
+      "description": "The European Telecommunications Standards Institute, the European standards organization behind the technical specifications for trust services, electronic signatures and EUDI Wallet certificates.",
+      "url": "https://www.etsi.org/"
+    },
+    "OpenID Foundation": {
+      "description": "The non-profit standards body behind OpenID Connect, OpenID4VCI, OpenID4VP and HAIP.",
+      "aliases": [
+        "OIDF"
+      ],
+      "url": "https://openid.net/foundation/"
+    },
+    "Decentralized Identity Foundation": {
+      "description": "An industry organization that develops open specifications for decentralized identity, such as Presentation Exchange.",
+      "aliases": [
+        "DIF"
+      ],
+      "url": "https://identity.foundation/"
+    },
+    "Trust Over IP Foundation": {
+      "description": "A Linux Foundation project that develops governance and technical models for trust in digital interactions.",
+      "aliases": [
+        "ToIP",
+        "Trust over IP"
+      ],
+      "url": "https://trustoverip.org/"
+    },
+    "NIS2": {
+      "description": "Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union, which sets security and reporting obligations for essential and important entities.",
+      "aliases": [
+        "NIS2 Directive"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+    },
+    "PSD2": {
+      "description": "Directive (EU) 2015/2366 on payment services in the internal market, which among others requires strong customer authentication for electronic payments.",
+      "aliases": [
+        "Payment Services Directive"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj"
+    },
+    "AMLR": {
+      "description": "Regulation (EU) 2024/1624 on the prevention of the use of the financial system for money laundering or terrorist financing, which sets customer due diligence rules directly applicable in all Member States.",
+      "aliases": [
+        "Anti-Money Laundering Regulation"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj"
+    },
+    "ESPR": {
+      "description": "Regulation (EU) 2024/1781 establishing a framework for ecodesign requirements for sustainable products, which provides the basis for the EU Digital Product Passport.",
+      "aliases": [
+        "Ecodesign for Sustainable Products Regulation"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj"
     }
   }
 }
