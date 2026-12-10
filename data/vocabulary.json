@@ -1,6 +1,6 @@
 {
   "$schema": "https://fides.community/schemas/vocabulary/v1",
-  "version": "1.18.1",
+  "version": "1.19.0",
   "terms": {
     "type": {
       "description": "Wallet type: designed for individual users (personal) or for organizations to manage credentials (organizational).",
@@ -61,6 +61,14 @@
     },
     "EUDI Wallet ARF": {
       "description": "EUDI Wallet application of HAIP 1.0, as set by Architecture and Reference Framework 3.0.0 and Commission Implementing Regulation (EU) 2026/1731. It requires both SD-JWT VC and ISO mdoc for PID, proximity presentation over ISO/IEC 18013-5, and EU trust and wallet-attestation rules on top of the HAIP protocol choices. Compare it on the FIDES Interop Profiles page: https://fides.community/community-tools/interop-profiles/",
+      "url": "https://eudi.dev/3.0.0/main/"
+    },
+    "EUDI Wallet": {
+      "description": "Whether the connector works with EUDI Wallets, and whether the provider acts as an eIDAS intermediary for relying parties.",
+      "hidden": true
+    },
+    "EUDI Wallet Connector": {
+      "description": "A connector that issues credentials to, or verifies presentations from, wallets that follow the EUDI Wallet Architecture and Reference Framework.",
       "url": "https://eudi.dev/3.0.0/main/"
     },
     "availability": {
@@ -963,7 +971,7 @@
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
     },
     "Intermediary": {
-      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party.",
+      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party and shall not store data about the content of the transaction.",
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/"
     },
     "EUDI Wallet Trust Mark": {
