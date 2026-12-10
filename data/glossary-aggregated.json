@@ -1,6 +1,6 @@
 {
-  "version": "1.18.1",
-  "generatedAt": "2026-12-03T08:27:42.843Z",
+  "version": "1.19.0",
+  "generatedAt": "2026-12-10T12:07:10.956Z",
   "terms": [
     {
       "id": "access-certificate",
@@ -1092,6 +1092,15 @@
       "letter": "E"
     },
     {
+      "id": "eudi-wallet-connector",
+      "key": "EUDI Wallet Connector",
+      "name": "EUDI Wallet Connector",
+      "description": "A connector that issues credentials to, or verifies presentations from, wallets that follow the EUDI Wallet Architecture and Reference Framework.",
+      "url": "https://eudi.dev/3.0.0/main/",
+      "aliases": [],
+      "letter": "E"
+    },
+    {
       "id": "eudi-wallet-reference-implementation",
       "key": "EUDI Wallet Reference Implementation",
       "name": "EUDI Wallet Reference Implementation",
@@ -1181,7 +1190,7 @@
       ],
       "letter": "E",
       "legacyIds": [
-        "eudi-wallet"
+        "eudi-wallet-2"
       ]
     },
     {
@@ -1458,7 +1467,7 @@
       "id": "intermediary",
       "key": "Intermediary",
       "name": "Intermediary",
-      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party.",
+      "description": "A natural or legal person that, under Article 5b(10) of the European Digital Identity Regulation, interacts with Wallet Units on behalf of one or more relying parties to request and receive user attributes. An intermediary is itself deemed a Relying Party and shall not store data about the content of the transaction.",
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/",
       "aliases": [],
       "letter": "I"
