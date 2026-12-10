@@ -1,6 +1,6 @@
 {
-  "version": "1.19.0",
-  "generatedAt": "2026-12-10T12:07:10.956Z",
+  "version": "1.20.0",
+  "generatedAt": "2026-12-10T12:27:53.936Z",
   "terms": [
     {
       "id": "access-certificate",
@@ -306,6 +306,17 @@
       "url": "https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/",
       "aliases": [
         "CA"
+      ],
+      "letter": "C"
+    },
+    {
+      "id": "certificate-revocation-list",
+      "key": "Certificate Revocation List",
+      "name": "Certificate Revocation List",
+      "description": "A time-stamped list, signed by a certification authority or CRL issuer and published for anyone to fetch, of the serial numbers of X.509 certificates revoked before they expire.",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280",
+      "aliases": [
+        "CRL"
       ],
       "letter": "C"
     },
@@ -721,6 +732,50 @@
       "description": "DID method with verifiable history; extends did:web with version control and cryptographic proof of document history.",
       "url": "",
       "aliases": [],
+      "letter": "D"
+    },
+    {
+      "id": "didcomm-issue-credential-v1",
+      "key": "DIDComm Issue Credential v1",
+      "name": "DIDComm Issue Credential v1",
+      "description": "Aries protocol in which an issuer offers a credential and the holder requests and receives it over DIDComm. It specifies that message flow. Issue Credential Protocol 2.0 supersedes it.",
+      "url": "https://github.com/hyperledger/aries-rfcs/blob/main/features/0036-issue-credential/README.md",
+      "aliases": [
+        "Issue Credential Protocol 1.0"
+      ],
+      "letter": "D"
+    },
+    {
+      "id": "didcomm-issue-credential-v2",
+      "key": "DIDComm Issue Credential v2",
+      "name": "DIDComm Issue Credential v2",
+      "description": "Aries protocol for issuing a credential over DIDComm. Each attachment names its credential format. This version supersedes Issue Credential Protocol 1.0.",
+      "url": "https://github.com/hyperledger/aries-rfcs/blob/main/features/0453-issue-credential-v2/README.md",
+      "aliases": [
+        "Issue Credential Protocol 2.0"
+      ],
+      "letter": "D"
+    },
+    {
+      "id": "didcomm-present-proof-v1",
+      "key": "DIDComm Present Proof v1",
+      "name": "DIDComm Present Proof v1",
+      "description": "Aries protocol in which a verifier requests a proof and the holder returns a presentation over DIDComm. It specifies that message flow. The credential format travels in the attachments. Present Proof Protocol 2.0 supersedes it.",
+      "url": "https://github.com/hyperledger/aries-rfcs/blob/main/features/0037-present-proof/README.md",
+      "aliases": [
+        "Present Proof Protocol 1.0"
+      ],
+      "letter": "D"
+    },
+    {
+      "id": "didcomm-present-proof-v2",
+      "key": "DIDComm Present Proof v2",
+      "name": "DIDComm Present Proof v2",
+      "description": "Aries protocol in which a verifier requests a presentation and the holder returns it over DIDComm. Each attachment names its presentation format. This version supersedes Present Proof Protocol 1.0.",
+      "url": "https://github.com/hyperledger/aries-rfcs/blob/main/features/0454-present-proof-v2/README.md",
+      "aliases": [
+        "Present Proof Protocol 2.0"
+      ],
       "letter": "D"
     },
     {
@@ -1406,6 +1461,17 @@
       "letter": "I"
     },
     {
+      "id": "idemix",
+      "key": "Idemix",
+      "name": "Idemix",
+      "description": "Anonymous-credential system in which an issuer signs a set of attributes and the holder later proves possession with a zero-knowledge proof that reveals only chosen attributes. Presentations are designed to stay anonymous and unlinkable. AnonCreds is a later Hyperledger format in the same signature family and remains its own glossary term.",
+      "url": "https://hyperledger-fabric.readthedocs.io/en/latest/idemix.html",
+      "aliases": [
+        "Identity Mixer"
+      ],
+      "letter": "I"
+    },
+    {
       "id": "identity-resolver",
       "key": "Identity Resolver",
       "name": "Identity Resolver",
@@ -1503,6 +1569,15 @@
       "legacyIds": [
         "iso18013-5"
       ]
+    },
+    {
+      "id": "iso-18013-5-device-retrieval",
+      "key": "ISO 18013-5 (Device Retrieval)",
+      "name": "ISO 18013-5 (Device Retrieval)",
+      "description": "Method in ISO/IEC 18013-5 by which an mdoc reader retrieves the document directly from the holder's device over a proximity interface (NFC, BLE or Wi-Fi Aware). No internet connection is required. Server retrieval, where the reader fetches the data from the issuing authority, is a separate interface in the same standard.",
+      "url": "https://www.iso.org/standard/69084.html",
+      "aliases": [],
+      "letter": "I"
     },
     {
       "id": "iso-18013-7",
@@ -1976,6 +2051,17 @@
       "url": "",
       "aliases": [
         "OOTS"
+      ],
+      "letter": "O"
+    },
+    {
+      "id": "online-certificate-status-protocol",
+      "key": "Online Certificate Status Protocol",
+      "name": "Online Certificate Status Protocol",
+      "description": "Online protocol with which an application asks a responder for the revocation status of one or more X.509 certificates. It is used when a fresher answer is needed than a periodically published CRL can give.",
+      "url": "https://www.rfc-editor.org/rfc/rfc6960",
+      "aliases": [
+        "OCSP"
       ],
       "letter": "O"
     },
