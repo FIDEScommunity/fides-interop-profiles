@@ -7,8 +7,8 @@
  *   FIDES_CATALOG_SECRET=... npm run import-wp-vocabulary-submissions -- --apply
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execSync } from 'node:child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -126,6 +126,45 @@ async function loadExportPayload(wpUrl, secret) {
   return fetchExport(wpUrl, secret);
 }
 
+const HTTP_URL = /^https?:\/\/\S+$/i;
+
+function containsNonAscii(value) {
+  for (const char of value) {
+    if ((char.codePointAt(0) ?? 0) > 0x7f) return true;
+  }
+  return false;
+}
+
+/**
+ * JSON Schema `format: uri` is ASCII (RFC 3986). WordPress keeps Unicode in
+ * uploaded filenames, which fails catalog validation and stops the sync.
+ * Percent-encode those characters only. ASCII URLs stay byte-for-byte.
+ */
+export function encodeNonAsciiHttpUrl(value) {
+  if (!HTTP_URL.test(value) || !containsNonAscii(value)) return value;
+  try {
+    return new URL(value).href;
+  } catch {
+    return value;
+  }
+}
+
+function encodeHttpUrls(value) {
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === 'string') value[i] = encodeNonAsciiHttpUrl(item);
+      else encodeHttpUrls(item);
+    }
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const [key, item] of Object.entries(value)) {
+    if (typeof item === 'string') value[key] = encodeNonAsciiHttpUrl(item);
+    else encodeHttpUrls(item);
+  }
+}
+
 function isSafeSlug(slug) {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 }
@@ -158,7 +197,7 @@ function readJson(path, fallback) {
   }
 }
 
-function buildPlan(entries, previousState) {
+export function buildPlan(entries, previousState) {
   const plan = { merge: [], skipped: [], prune: [] };
   const currentSlugs = new Set();
 
@@ -177,8 +216,10 @@ function buildPlan(entries, previousState) {
       plan.skipped.push({ slug, reason: 'unsafe slug' });
       continue;
     }
+    const encodedTerm = structuredClone(term);
+    encodeHttpUrls(encodedTerm);
     currentSlugs.add(slug);
-    plan.merge.push({ slug, itemId, termKey, term });
+    plan.merge.push({ slug, itemId, termKey, term: encodedTerm });
   }
 
   for (const slug of previousState.managedSlugs || []) {
@@ -254,7 +295,12 @@ async function main() {
   console.log('Updated data/vocabulary.json and regenerated glossary-aggregated.json');
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1]
+  && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (invokedDirectly) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}
