@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.2.14
+Stable tag: 1.3.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -16,10 +16,10 @@ The FIDES Interop Profile Matrix plugin provides an interactive comparison matri
 **Features:**
 
 * Side-by-side comparison of multiple interop profiles
-* Desktop: Full matrix view with sticky columns
-* Mobile: Tab-based responsive view
-* Visual indicators for capability support
-* Tooltips for additional information
+* One server-rendered comparison table with sticky profile headers
+* Phones: capability column plus the profile columns that fit, with arrows and swipe
+* Glossary definitions and profile notes in an accessible dialog
+* Links to the wallet and relying party catalogs, filtered by profile
 * FIDES community theme integration
 
 **Supported Profiles:**
@@ -69,6 +69,14 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.3.0 =
+* New FIDES catalog design with site shell, introduction, profile selector and closing note.
+* The comparison is rendered on the server. Profile data and the glossary are now loaded by WordPress (GitHub first, last good copy, bundled snapshot) instead of by the browser.
+* Phones compare two profiles side by side where they fit, with a profile dialog.
+* Deeplinks: `?profile=<profile id>`.
+* "Select All" is removed; the row buttons are now an "All rows" / "Supported rows only" list.
+* Design dependency: `fides-community-tools-tiles` (site shell, design system and CX styles).
 
 = 1.2.14 =
 * Open the matrix on DIIP v5, EUDI Wallet ARF and HAIP v1. A selection saved before this version is not restored, so the new default is what visitors see.
