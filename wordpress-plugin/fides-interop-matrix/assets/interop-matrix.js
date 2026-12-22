@@ -32,6 +32,8 @@
     var matrix = root.querySelector('[data-ip-matrix]');
     var table = matrix.querySelector('table');
     var rows = root.querySelector('[data-ip-rows]');
+    var empty = root.querySelector('[data-ip-empty]');
+    var showAll = root.querySelector('[data-ip-show-all]');
     var dialog = root.querySelector('[data-ip-dialog]');
     var pager = root.querySelector('[data-ip-pager]');
     var range = root.querySelector('[data-ip-range]');
@@ -132,18 +134,43 @@
       next.setAttribute('aria-disabled', offset + visible >= selected.length ? 'true' : 'false');
     }
 
+    /** Differences compare every selected profile, also the ones paged out of view. */
+    function differs(row) {
+      var values = selected.map(function (id) {
+        return row.querySelector('[data-ip-col="' + id + '"]').getAttribute('data-ip-sig');
+      });
+      return values.some(function (value) { return value !== values[0]; });
+    }
+
+    function storeRows() {
+      write(ROWS_KEY, { supported: 'true', differences: 'differences' }[rows.value] || 'false');
+    }
+
     function renderRows() {
-      var only = rows.value === 'supported';
+      var comparable = selected.length > 1;
+      rows.querySelector('[value="differences"]').disabled = !comparable;
+      if (!comparable && rows.value === 'differences') {
+        rows.value = 'all';
+        storeRows();
+      }
+      var mode = rows.value;
+      var found = 0;
       all('[data-ip-group]').forEach(function (group) {
         var any = false;
         all('[data-ip-row]', group).forEach(function (row) {
           var supported = (row.getAttribute('data-supported') || '').split(' ');
-          var show = !only || selected.some(function (id) { return supported.indexOf(id) !== -1; });
+          var show = mode === 'differences' ? differs(row)
+            : mode !== 'supported' || selected.some(function (id) { return supported.indexOf(id) !== -1; });
           row.hidden = !show;
           any = any || show;
+          if (show) found += 1;
         });
         group.hidden = !any;
       });
+      var none = mode === 'differences' && !found;
+      empty.classList.toggle('is-active', none);
+      setText(empty.querySelector('[data-ip-empty-text]'), none ? text('nodiff') : '');
+      showAll.hidden = !none;
     }
 
     function render() {
@@ -178,10 +205,16 @@
       choose(defaults);
     });
 
-    rows.value = read(ROWS_KEY) === 'true' ? 'supported' : 'all';
+    rows.value = { 'true': 'supported', differences: 'differences' }[read(ROWS_KEY)] || 'all';
     rows.addEventListener('change', function () {
-      write(ROWS_KEY, rows.value === 'supported' ? 'true' : 'false');
+      storeRows();
       renderRows();
+    });
+    showAll.addEventListener('click', function () {
+      rows.value = 'all';
+      storeRows();
+      renderRows();
+      rows.focus();
     });
 
     function step(direction) {

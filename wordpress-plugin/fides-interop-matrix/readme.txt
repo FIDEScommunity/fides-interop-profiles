@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,12 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.4.0 =
+* Status icons for Supported, Not supported and Not provided.
+* Compact phone comparison with a status legend.
+* New row filter: Differences only.
+* Only an explicit `false` is shown as Not supported; unknown values show as Not provided.
 
 = 1.3.0 =
 * New FIDES catalog design with site shell, introduction, profile selector and closing note.

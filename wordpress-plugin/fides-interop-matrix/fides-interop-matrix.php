@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.3.0');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.4.0');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';

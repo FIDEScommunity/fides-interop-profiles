@@ -25,6 +25,16 @@ final class FIDES_Interop_View {
         'isoMdoc' => 'mDL/mDoc',
     );
 
+    /** Rows whose supported cells show a version: capability key => protocol name. */
+    const PROTOCOLS = array('oid4vci' => 'OpenID4VCI', 'oid4vp' => 'OpenID4VP');
+
+    /** 18px status icons: circle colour, stroke colour, path. */
+    const ICONS = array(
+        'yes'     => array('#E4F5EB', '#107348', 'M4.7 9.2L7.6 12L13.3 6'),
+        'no'      => array('#E8EDF4', '#475F79', 'M5.2 9H12.8'),
+        'unknown' => array('#F3F5F8', '#475F79', 'M6.5 6.7a2.5 2.5 0 1 1 4.1 1.8Q9 9.4 9 10.5M9 13h.01'),
+    );
+
     /** Note and definition templates collected while rendering. */
     private $templates = '';
     private $noscript_notes = array();
@@ -157,6 +167,7 @@ final class FIDES_Interop_View {
     <select class="fides-ip__select fides-ip__rows" data-ip-rows aria-label="<?php esc_attr_e('Visible rows', $d); ?>" autocomplete="off">
       <option value="all"><?php esc_html_e('All rows', $d); ?></option>
       <option value="supported"><?php esc_html_e('Supported rows only', $d); ?></option>
+      <option value="differences"<?php echo $count < 2 ? ' disabled' : ''; ?>><?php esc_html_e('Differences only', $d); ?></option>
     </select>
     <p class="fides-ip__limit fides-ip__wide" id="fides-ip-limit" data-ip-limit role="status"<?php echo $count >= self::MAX_SELECTED ? '' : ' hidden'; ?>><?php esc_html_e('Deselect a profile to choose another.', $d); ?></p>
     <div class="fides-ip__pager" data-ip-pager hidden>
@@ -165,6 +176,15 @@ final class FIDES_Interop_View {
       <button type="button" data-ip-next aria-label="<?php esc_attr_e('Next profile', $d); ?>"><span aria-hidden="true">→</span></button>
     </div>
   </div>
+  <div class="fides-ip__empty" data-ip-empty>
+    <p data-ip-empty-text role="status"></p>
+    <button type="button" class="fides-ip__textbtn" data-ip-show-all hidden><?php esc_html_e('Show all rows', $d); ?></button>
+  </div>
+  <ul class="fides-ip__legend">
+    <li><?php echo self::icon('yes'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e('Supported', $d); ?></li>
+    <li><?php echo self::icon('no'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e('Not supported', $d); ?></li>
+    <li><?php echo self::icon('unknown'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e('Not provided', $d); ?></li>
+  </ul>
         <?php echo $this->table($profiles, $selected, $args['catalog_urls']); // phpcs:ignore WordPress.Security.EscapeOutput ?>
   <section class="fides-ip__about" aria-labelledby="fides-ip-about-title">
     <h2 id="fides-ip-about-title"><?php esc_html_e('About the comparison', $d); ?></h2>
@@ -196,6 +216,7 @@ final class FIDES_Interop_View {
     <span data-ip-string="single"><?php esc_html_e('Profile {from} of {total}', $d); ?></span>
     <span data-ip-string="minimum"><?php esc_html_e('Keep at least one profile selected.', $d); ?></span>
     <span data-ip-string="limit"><?php esc_html_e('Deselect a profile to choose another.', $d); ?></span>
+    <span data-ip-string="nodiff"><?php esc_html_e('No differences in support or protocol versions were found between the selected profiles.', $d); ?></span>
   </div>
         <?php
         echo $this->templates; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -237,40 +258,71 @@ final class FIDES_Interop_View {
         return Fides_DS_Glossary::term($label, $vocab_key, $entry);
     }
 
+    private static function icon(string $status): string {
+        list($fill, $stroke, $path) = self::ICONS[$status];
+        return '<svg class="fides-ip__icon fides-ip__icon--' . $status . '" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">'
+            . '<circle cx="9" cy="9" r="9" fill="' . $fill . '"/><path d="' . $path . '" fill="none" stroke="' . $stroke . '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    /** Only an explicit boolean says anything about support. */
+    private static function status($capability): string {
+        $supported = is_array($capability) ? ($capability['supported'] ?? null) : null;
+        if ($supported === true) {
+            return 'yes';
+        }
+        return $supported === false ? 'no' : 'unknown';
+    }
+
+    private static function version($capability, string $key): string {
+        if (!isset(self::PROTOCOLS[$key]) || self::status($capability) !== 'yes') {
+            return '';
+        }
+        return trim((string) ($capability['version'] ?? ''));
+    }
+
+    /** What "Differences only" compares: status and protocol version, never the note. */
+    private static function signature($capability, string $key): string {
+        // "Draft 15" and "draft-15" are the same version, as are "v1.0" and "1.0".
+        $version = preg_replace('/^v(?=\d)/', '', preg_replace('/[\s_-]+/', '', strtolower(self::version($capability, $key))));
+        return self::status($capability) . ($version === '' ? '' : ':' . $version);
+    }
+
     private function cell(array $profile, string $group, string $key, string $label): string {
         $d = 'fides-interop-matrix';
         $capability = $profile['capabilities'][$group][$key] ?? null;
-        if (!is_array($capability) || !isset($capability['supported'])) {
-            return '<span class="fides-ip__no">' . esc_html__('Not provided', $d) . '</span>';
-        }
-
-        if ($capability['supported'] === true) {
-            $protocols = array('oid4vci' => 'OpenID4VCI', 'oid4vp' => 'OpenID4VP');
-            if (isset($protocols[$key]) && !empty($capability['version'])) {
-                $html = '<span>' . esc_html($protocols[$key] . ' ' . $capability['version']) . '</span>';
-            } else {
-                $html = '<span>' . esc_html__('Supported', $d) . '</span>';
-            }
+        $status = self::status($capability);
+        $labels = array(
+            'yes'     => __('Supported', $d),
+            'no'      => __('Not supported', $d),
+            'unknown' => __('Not provided', $d),
+        );
+        $version = self::version($capability, $key);
+        if ($version !== '') {
+            // The protocol name is left out on phones, where the row header carries it.
+            $text = '<span class="fides-ds-visually-hidden">' . esc_html($labels['yes']) . ': </span>'
+                . '<span class="fides-ip__protocol">' . esc_html(self::PROTOCOLS[$key]) . ' </span>' . esc_html($version);
         } else {
-            $html = '<span class="fides-ip__no">' . esc_html__('Not supported', $d) . '</span>';
+            $text = esc_html($labels[$status]);
         }
+        $html = '<span class="fides-ip__value">' . self::icon($status) . '<span class="fides-ip__text' . ($version !== '' ? ' fides-ip__text--version' : '')
+            . ($status === 'yes' ? '' : ' fides-ip__no') . '">' . $text . '</span></span>';
 
         $note = trim((string) ($capability['note'] ?? ''));
         if ($note === '') {
-            return $html;
+            return '<span class="fides-ip__cell">' . $html . '</span>';
         }
 
         $title = self::profile_name($profile) . ' · ' . $label;
         $this->noscript_notes[] = array($title, $note);
         if (!class_exists('Fides_DS_Glossary')) {
-            return $html . '<span class="fides-ip__inline-note">' . esc_html($note) . '</span>';
+            return '<span class="fides-ip__cell">' . $html . '</span><span class="fides-ip__inline-note">' . esc_html($note) . '</span>';
         }
 
         $id = 'fides-ip-note-' . (++$this->note_count);
         $this->templates .= '<template id="' . esc_attr($id) . '" data-fides-ds-term-title="' . esc_attr($title) . '"><p>' . esc_html($note) . '</p></template>';
 
-        return $html . ' <button type="button" class="fides-ip__info" data-fides-ds-term="' . esc_attr($id) . '" aria-haspopup="dialog" aria-label="'
-            . esc_attr(sprintf(/* translators: %s: profile and capability */ __('Note for %s', $d), $title)) . '"><span aria-hidden="true">ⓘ</span></button>';
+        return '<span class="fides-ip__cell">' . $html . '<button type="button" class="fides-ip__info" data-fides-ds-term="' . esc_attr($id) . '" aria-haspopup="dialog" aria-label="'
+            . esc_attr(sprintf(/* translators: %s: profile and capability */ __('Note for %s', $d), $title)) . '"><span aria-hidden="true">ⓘ</span></button></span>';
     }
 
     /**
@@ -313,9 +365,14 @@ final class FIDES_Interop_View {
                     if (($profile['capabilities'][$group][$key]['supported'] ?? null) === true) {
                         $supported[] = (string) $profile['profile']['id'];
                     }
-                    $cells .= '<td' . $hidden($profile) . '>' . $this->cell($profile, $group, $key, $label) . '</td>';
+                    $cells .= '<td' . $hidden($profile) . ' data-ip-sig="' . esc_attr(self::signature($profile['capabilities'][$group][$key] ?? null, $key)) . '">'
+                        . $this->cell($profile, $group, $key, $label) . '</td>';
                 }
-                $html .= '<tr data-ip-row data-supported="' . esc_attr(implode(' ', $supported)) . '"><th scope="row" class="fides-ip__cap">' . $this->term($label, $key) . '</th>' . $cells . '</tr>';
+                $head = $this->term($label, $key);
+                if (isset(self::PROTOCOLS[$key])) {
+                    $head = '<span class="fides-ip__wide">' . $head . '</span><span class="fides-ip__compact">' . $this->term(self::PROTOCOLS[$key], $key) . '</span>';
+                }
+                $html .= '<tr data-ip-row' . (isset(self::PROTOCOLS[$key]) ? ' class="fides-ip__versions"' : '') . ' data-supported="' . esc_attr(implode(' ', $supported)) . '"><th scope="row" class="fides-ip__cap">' . $head . '</th>' . $cells . '</tr>';
             }
             $html .= '</tbody>';
         }
