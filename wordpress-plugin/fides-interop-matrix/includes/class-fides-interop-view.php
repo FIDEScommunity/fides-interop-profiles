@@ -125,7 +125,8 @@ final class FIDES_Interop_View {
         }
         $selected = self::initial_ids($ids);
         $count = count($selected);
-        $crumb_url = (string) apply_filters('fides_interop_matrix_tools_url', '');
+        $crumb_url = (string) ($args['tools_url'] ?? '');
+        $learn_url = (string) ($args['learn_url'] ?? '');
 
         ob_start();
         ?>
@@ -133,7 +134,8 @@ final class FIDES_Interop_View {
     data-theme="<?php echo esc_attr($args['theme']); ?>"
     data-defaults="<?php echo esc_attr(implode(',', self::default_ids($ids))); ?>">
   <header class="fides-ip__header">
-    <nav class="fides-ip__crumbs" aria-label="<?php esc_attr_e('Breadcrumb', $d); ?>">
+    <?php // Same breadcrumb markup as the catalog pages; the first step stays visible without a link. ?>
+    <nav class="fides-ph__crumbs fides-cx-crumbs" aria-label="<?php esc_attr_e('Breadcrumb', $d); ?>">
       <ol>
         <li><?php if ($crumb_url !== '') : ?><a href="<?php echo esc_url($crumb_url); ?>"><?php esc_html_e('Tools & API', $d); ?></a><?php else : ?><span><?php esc_html_e('Tools & API', $d); ?></span><?php endif; ?></li>
         <li><span aria-current="page"><?php echo esc_html($args['title']); ?></span></li>
@@ -141,7 +143,14 @@ final class FIDES_Interop_View {
     </nav>
     <div class="fides-cx-intro fides-ip__intro">
       <h1 class="fides-cx-title"><?php echo esc_html($args['title']); ?></h1>
-      <div class="fides-ip__lead"><?php echo wp_kses_post($args['intro_html']); ?></div>
+      <div class="fides-cx-intro__row">
+        <div class="fides-cx-intro__text fides-ip__lead"><?php echo wp_kses_post($args['intro_html']); ?></div>
+        <?php if ($learn_url !== '') : ?>
+        <div class="fides-cx-intro__actions">
+          <a class="fides-cx-btn fides-cx-btn--outline fides-cx-learn-link" href="<?php echo esc_url($learn_url); ?>"><span><?php esc_html_e('Learn more', $d); ?></span><span class="fides-ds-visually-hidden"> <?php esc_html_e('about formats and protocols', $d); ?></span> <span aria-hidden="true">→</span></a>
+        </div>
+        <?php endif; ?>
+      </div>
     </div>
   </header>
         <?php if ($args['stale']) : ?>

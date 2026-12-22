@@ -3,6 +3,7 @@
  * Dutch (nl_NL) TranslatePress gettext strings of the Interop Profiles plugin.
  * Same conventions as the design-pilot nl-translations-transfer tool: the key is
  * the English source, only EMPTY rows are filled, existing translations are kept.
+ * Exception: an entry may list "replaces", wording an earlier package of ours shipped; only that exact text is updated.
  *
  *   wp eval-file nl-gettext-transfer.php status       <nl_NL.json>                 dry run, changes nothing
  *   wp eval-file nl-gettext-transfer.php import-apply <nl_NL.json> <state.json>    fill empty rows; adds missing rows first
@@ -55,10 +56,12 @@ if ($mode === 'revert') {
     }
     $reverted = 0;
     $kept     = 0;
-    foreach ($written as $id => $translation) {
+    foreach ($written as $id => $record) {
+        $translation = is_array($record) ? (string) $record['new'] : (string) $record;
         $current = $wpdb->get_var($wpdb->prepare("SELECT translated FROM $table WHERE id = %d AND domain = %s", $id, $domain)); // phpcs:ignore
         if ($current === $translation) {
-            $wpdb->update($table, array('translated' => '', 'status' => 0), array('id' => (int) $id));
+            $previous = is_array($record) ? (string) ($record['old'] ?? '') : '';
+            $wpdb->update($table, array('translated' => $previous, 'status' => $previous === '' ? 0 : 2), array('id' => (int) $id));
             $reverted++;
         } else {
             $kept++;
@@ -109,13 +112,14 @@ foreach ($doc['entries'] as $entry) {
     }
 
     foreach ($rows as $row) {
-        if (trim((string) $row->translated) === '') {
+        $old = (string) $row->translated;
+        if (trim($old) === '' || in_array($old, (array) ($entry['replaces'] ?? array()), true)) {
             $stat['add']++;
             if ($mode === 'verify') {
                 $stat['untranslated'][] = $original;
             } elseif ($mode === 'import-apply') {
                 $wpdb->update($table, array('translated' => $translation, 'status' => 2), array('id' => (int) $row->id));
-                $written[ (int) $row->id ] = $translation;
+                $written[ (int) $row->id ] = array('new' => $translation, 'old' => trim($old) === '' ? '' : $old);
             }
         } elseif ((string) $row->translated === $translation) {
             $stat['same']++;

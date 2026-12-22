@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,11 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.5.0 =
+* Built-in "Learn more" button next to the introduction, unless the page content already links to that Learn article.
+* Breadcrumb uses the catalog breadcrumb styling; "Tools & API" links to an overview page only when one exists.
+* Shared functions for catalog plugins: fides_interop_profile_url(), fides_interop_profile_id() and fides_interop_profile_value_html(). They use stored profile data only.
 
 = 1.4.1 =
 * Phones: with Differences only and profiles outside the view, a short line says that all selected profiles are compared.

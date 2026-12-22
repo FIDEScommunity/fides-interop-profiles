@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.4.1
+ * Version: 1.5.0
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,13 +17,19 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.4.1');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.5.0');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';
+require_once __DIR__ . '/includes/class-fides-interop-links.php';
+
+FIDES_Interop_Links::register();
 
 class FIDES_Interop_Matrix {
     
+    const LEARN_PATH = '/learn/topics/the-big-picture/formats-and-protocols/';
+    const TOOLS_PATH = '/community-tools/';
+
     private static $instance = null;
     private $plugin_url;
     private $plugin_path;
@@ -153,6 +159,21 @@ class FIDES_Interop_Matrix {
         );
     }
 
+    /** Permalink of a published page of this site at $path, or ''. Keeps the current language. */
+    private function site_page($path) {
+        $page = get_page_by_path(trim($path, '/'));
+        return $page && $page->post_status === 'publish' ? (string) get_permalink($page) : '';
+    }
+
+    private function learn_url() {
+        return (string) apply_filters('fides_interop_matrix_learn_url', $this->site_page(self::LEARN_PATH));
+    }
+
+    /** The Tools & API overview, when this site has one; the breadcrumb step is plain text otherwise. */
+    private function tools_url() {
+        return (string) apply_filters('fides_interop_matrix_tools_url', $this->site_page(self::TOOLS_PATH));
+    }
+
     private function title_text($title) {
         $title = trim((string) $title);
         return $title !== '' ? $title : __('Interop Profiles', 'fides-interop-matrix');
@@ -225,6 +246,10 @@ class FIDES_Interop_Matrix {
             ? wpautop(do_shortcode(shortcode_unautop($content)))
             : '<p>' . esc_html($this->intro_text($atts['intro'])) . '</p>';
 
+        // A page that still carries its own Learn more link keeps that one, so it never shows twice.
+        $post = $this->matrix_page();
+        $own_link = strpos($content . ($post ? $post->post_content : ''), trim(self::LEARN_PATH, '/')) !== false;
+
         $view = new FIDES_Interop_View();
         return $view->render($profiles, array(
             'title' => $this->title_text($atts['title']),
@@ -232,6 +257,8 @@ class FIDES_Interop_Matrix {
             'stale' => $data['stale'],
             'theme' => $theme,
             'vocabulary' => FIDES_Interop_Data::vocabulary(),
+            'learn_url' => $own_link ? '' : $this->learn_url(),
+            'tools_url' => $this->tools_url(),
             'catalog_urls' => array(
                 'personalWallets' => get_option('fides_interop_personal_wallets_url', 'https://fides.community/community-tools/personal-wallets/?profile={profile}'),
                 'businessWallets' => get_option('fides_interop_business_wallets_url', 'https://fides.community/community-tools/organizational-wallets/?profile={profile}'),

@@ -40,6 +40,24 @@ final class FIDES_Interop_Data {
         return array('profiles' => $profiles, 'stale' => $result['stale']);
     }
 
+    /**
+     * Profiles without any request: the last GitHub copy, else the bundled snapshot. For links from other pages.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function cached_profiles(): array {
+        $good = get_option('fides_interop_profiles_last_good');
+        $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+        $data = substr($host, -6) !== '.local' && is_array($good) && !empty($good['data']['profiles']) ? $good['data'] : null;
+        if ($data === null) {
+            $path = dirname(__DIR__) . '/assets/aggregated.json';
+            $data = is_readable($path) ? json_decode((string) file_get_contents($path), true) : null;
+        }
+        return array_values(array_filter((array) ($data['profiles'] ?? array()), static function ($entry) {
+            return is_array($entry) && !empty($entry['profile']['id']);
+        }));
+    }
+
     /** @return array<string, array<string, mixed>> */
     public static function vocabulary(): array {
         $result = self::load('vocabulary', self::VOCABULARY_URL, 'vocabulary.json', 'terms');

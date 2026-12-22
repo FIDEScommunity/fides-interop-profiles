@@ -54,9 +54,12 @@
     { "original": "Support may depend on specific conditions. Open ⓘ for details or read the profile specification.", "translation": "Ondersteuning kan van specifieke voorwaarden afhangen. Open ⓘ voor details of lees de profielspecificatie." },
     { "original": "Supported", "translation": "Ondersteund" },
     { "original": "Supported rows only", "translation": "Alleen ondersteunde rijen" },
-    { "original": "Tools & API", "translation": "Tools & API" },
+    { "original": "Tools & API", "translation": "Tools en API", "replaces": ["Tools & API"] },
     { "original": "View the GitHub repository", "translation": "Bekijk de GitHub-repository" },
     { "original": "Visible rows", "translation": "Zichtbare rijen" },
-    { "original": "{n} of {max} selected.", "translation": "{n} van {max} geselecteerd." }
+    { "original": "{n} of {max} selected.", "translation": "{n} van {max} geselecteerd." },
+    { "original": "Learn more", "translation": "Meer informatie" },
+    { "original": "about formats and protocols", "translation": "over formaten en protocollen" },
+    { "original": "Definition of %s", "translation": "Definitie van %s" }
   ]
 }

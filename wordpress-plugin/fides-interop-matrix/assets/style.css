@@ -25,16 +25,14 @@
 .fides-ip [hidden] { display: none !important; }
 
 /* Breadcrumb and intro */
-.fides-ip .fides-ip__crumbs ol { display: flex; flex-wrap: wrap; margin: 0 0 12px; padding: 0; list-style: none; color: #405673; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 500; }
-.fides-ip .fides-ip__crumbs li { margin: 0; }
-.fides-ip .fides-ip__crumbs li + li::before { content: "/"; content: "/" / ""; padding-inline: 8px; }
-.fides-ip .fides-ip__crumbs a { color: inherit; text-decoration: none; }
-.fides-ip .fides-ip__crumbs a:hover { text-decoration: underline; }
-.fides-ip .fides-ip__intro { margin: 20px 0; padding: 24px 28px; border-left: 5px solid #cad9ed; border-radius: 8px; background: #e9eff7; }
+.fides-ds.fides-ip .fides-ph__crumbs { margin: 0 0 24px; }
+.fides-ip .fides-ip__intro { margin: 0 0 20px; padding: 24px 28px; border-left: 5px solid #cad9ed; border-radius: 8px; background: #e9eff7; }
 .fides-ip .fides-ip__intro h1 { margin: 0; color: #101318; font-size: 2.375rem; line-height: 2.6875rem; font-weight: 700; letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .fides-ip .fides-ip__lead { margin-top: 9px; color: var(--ip-muted); font-size: 0.9375rem; line-height: 1.375rem; }
 .fides-ip .fides-ip__lead p { margin: 0; font: inherit; color: inherit; }
 .fides-ip .fides-ip__lead p + p { margin-top: 8px; }
+.fides-ip .fides-ip__lead { flex: 1 1 auto; min-width: 0; }
+.fides-ip .fides-cx-intro__actions { margin-top: 9px; }
 .fides-ip .fides-ip__notice { margin: 0 0 14px; padding: 12px 16px; border: 1px solid #e3c36a; border-radius: 8px; background: #fff8e5; }
 
 /* Control bar */
@@ -128,7 +126,9 @@ html.fides-ip-locked { overflow: hidden; }
 
 @media (max-width: 1023.98px) {
   .fides-ip .fides-ip__controls .fides-ip__wide { display: none !important; }
-  .fides-ip .fides-ip__intro { margin: 10px 0 16px; padding: 16px; }
+  .fides-ds.fides-ip .fides-ph__crumbs { margin-bottom: 16px; }
+  .fides-ip .fides-ip__intro { margin: 0 0 16px; padding: 16px; }
+  .fides-ip .fides-cx-intro__actions { margin-top: 12px; }
   .fides-ip .fides-ip__intro h1 { font-size: 1.625rem; line-height: 1.9375rem; }
   .fides-ip .fides-ip__lead { font-size: 0.875rem; line-height: 1.3125rem; }
   .fides-ip .fides-ip__controls { gap: 8px; margin-bottom: 14px; padding: 10px; }
