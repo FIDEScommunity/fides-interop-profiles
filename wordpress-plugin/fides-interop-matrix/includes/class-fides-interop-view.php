@@ -45,11 +45,11 @@ final class FIDES_Interop_View {
         $d = 'fides-interop-matrix';
         return array(
             'issuanceProtocol' => array(__('Issuance protocol', $d), array(
-                'oid4vci'    => 'OID4VCI',
+                'oid4vci'    => 'OpenID4VCI',
                 'iso18013_5' => 'ISO 18013-5',
             )),
             'remotePresentationProtocol' => array(__('Remote presentation protocol', $d), array(
-                'oid4vp'     => 'OID4VP',
+                'oid4vp'     => 'OpenID4VP',
                 'iso18013_7' => 'ISO 18013-7',
             )),
             'credentialFormat' => array(__('Credential format', $d), array(
@@ -175,6 +175,7 @@ final class FIDES_Interop_View {
       <button type="button" data-ip-prev aria-label="<?php esc_attr_e('Previous profile', $d); ?>"><span aria-hidden="true">←</span></button>
       <button type="button" data-ip-next aria-label="<?php esc_attr_e('Next profile', $d); ?>"><span aria-hidden="true">→</span></button>
     </div>
+    <p class="fides-ip__scope fides-ip__narrow" data-ip-scope hidden><?php esc_html_e('Differences are based on all selected profiles, including those outside the current view.', $d); ?></p>
   </div>
   <div class="fides-ip__empty" data-ip-empty>
     <p data-ip-empty-text role="status"></p>
@@ -369,9 +370,6 @@ final class FIDES_Interop_View {
                         . $this->cell($profile, $group, $key, $label) . '</td>';
                 }
                 $head = $this->term($label, $key);
-                if (isset(self::PROTOCOLS[$key])) {
-                    $head = '<span class="fides-ip__wide">' . $head . '</span><span class="fides-ip__compact">' . $this->term(self::PROTOCOLS[$key], $key) . '</span>';
-                }
                 $html .= '<tr data-ip-row' . (isset(self::PROTOCOLS[$key]) ? ' class="fides-ip__versions"' : '') . ' data-supported="' . esc_attr(implode(' ', $supported)) . '"><th scope="row" class="fides-ip__cap">' . $head . '</th>' . $cells . '</tr>';
             }
             $html .= '</tbody>';

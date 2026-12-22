@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,10 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.4.1 =
+* Phones: with Differences only and profiles outside the view, a short line says that all selected profiles are compared.
+* Protocol rows read OpenID4VCI and OpenID4VP on every screen size.
 
 = 1.4.0 =
 * Status icons for Supported, Not supported and Not provided.

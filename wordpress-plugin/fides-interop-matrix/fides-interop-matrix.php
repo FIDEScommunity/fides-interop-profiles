@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.4.0');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.4.1');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';
@@ -55,7 +55,8 @@ class FIDES_Interop_Matrix {
         add_filter('wpseo_opengraph_title', array($this, 'seo_title'), 20);
         add_filter('wpseo_metadesc', array($this, 'seo_description'), 20);
         add_filter('wpseo_opengraph_desc', array($this, 'seo_description'), 20);
-        add_action('wp_head', array($this, 'print_meta_description'), 2);
+        // After 100, where TranslatePress starts translating gettext strings.
+        add_action('wp_head', array($this, 'print_meta_description'), 101);
     }
     
     /**

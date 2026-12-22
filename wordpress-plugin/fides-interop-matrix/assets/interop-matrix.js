@@ -37,6 +37,7 @@
     var dialog = root.querySelector('[data-ip-dialog]');
     var pager = root.querySelector('[data-ip-pager]');
     var range = root.querySelector('[data-ip-range]');
+    var scope = root.querySelector('[data-ip-scope]');
     var prev = root.querySelector('[data-ip-prev]');
     var next = root.querySelector('[data-ip-next]');
     var offset = 0;
@@ -132,6 +133,12 @@
       // aria-disabled instead of disabled: the focused arrow must not lose focus at the end.
       prev.setAttribute('aria-disabled', offset === 0 ? 'true' : 'false');
       next.setAttribute('aria-disabled', offset + visible >= selected.length ? 'true' : 'false');
+      renderScope();
+    }
+
+    /** Say so when "Differences only" also looks at profiles that are paged out of view. */
+    function renderScope() {
+      scope.hidden = pager.hidden || rows.value !== 'differences';
     }
 
     /** Differences compare every selected profile, also the ones paged out of view. */
@@ -171,6 +178,7 @@
       empty.classList.toggle('is-active', none);
       setText(empty.querySelector('[data-ip-empty-text]'), none ? text('nodiff') : '');
       showAll.hidden = !none;
+      renderScope();
     }
 
     function render() {

@@ -58,6 +58,8 @@
 .fides-ip .fides-ip__pager button { width: 44px; min-height: 44px; margin: 0; padding: 0; border: 1px solid var(--ip-line); border-radius: 6px; background: #fff; box-shadow: none; color: var(--ip-link); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
 .fides-ip .fides-ip__pager button[aria-disabled="true"] { color: #7889a1; cursor: default; }
 
+.fides-ip .fides-ip__scope { order: 3; flex: 1 0 100%; margin: 0; color: var(--ip-muted); font-size: 0.8125rem; line-height: 1.25rem; }
+
 /* Matrix. No scroll container: the header row sticks to the page. */
 .fides-ip .fides-ip__matrix { margin: 0 0 18px; border: 1px solid var(--ip-line); border-radius: 10px; background: #fff; overflow: clip; }
 .fides-ip .fides-ip__table { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.875rem; line-height: 1.3125rem; }
@@ -77,7 +79,7 @@
 .fides-ip .fides-ip__cell { display: flex; align-items: center; gap: 6px; }
 .fides-ip .fides-ip__value { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .fides-ip .fides-ip__icon { display: block; flex: 0 0 18px; width: 18px; height: 18px; }
-.fides-ip .fides-ip__compact, .fides-ip .fides-ip__legend { display: none; }
+.fides-ip .fides-ip__legend { display: none; }
 .fides-ip .fides-ip__empty.is-active { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--ip-line); border-radius: 10px; background: var(--ip-soft); }
 .fides-ip .fides-ip__empty p { margin: 0; color: var(--ip-ink); }
 .fides-ip .fides-ip__inline-note { display: block; margin-top: 4px; color: var(--ip-muted); font-size: 0.8125rem; }
@@ -147,8 +149,6 @@ html.fides-ip-locked { overflow: hidden; }
 @media (max-width: 599.98px) {
   .fides-ip .fides-ip__legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin: 0 0 14px; padding: 0; list-style: none; color: #354f70; font-size: 0.8125rem; line-height: 1.25rem; }
   .fides-ip .fides-ip__legend li { display: flex; align-items: center; gap: 5px; margin: 0; }
-  .fides-ip .fides-ip__compact { display: inline; }
-  .fides-ip .fides-ip__table .fides-ip__wide { display: none; }
   .fides-ip .fides-ip__protocol { display: none; }
   /* Equal outer tracks keep the icon centred with or without a note button. */
   .fides-ip .fides-ip__table tr:not(.fides-ip__versions) .fides-ip__cell { display: grid; grid-template-columns: 1fr 18px 1fr; column-gap: 2px; }
