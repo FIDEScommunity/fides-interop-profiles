@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,9 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.5.1 =
+* Keep the theme header and footer by default. The FIDES site shell is now opt-in per site through a filter.
 
 = 1.5.0 =
 * Built-in "Learn more" button next to the introduction, unless the page content already links to that Learn article.

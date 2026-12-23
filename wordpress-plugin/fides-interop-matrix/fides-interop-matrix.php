@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.5.0
+ * Version: 1.5.1
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.5.0');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.5.1');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';
@@ -50,7 +50,7 @@ class FIDES_Interop_Matrix {
         add_action('admin_menu', array($this, 'add_admin_menu'));
         add_action('admin_init', array($this, 'register_settings'));
 
-        // Site shell, as on the other redesigned catalog pages.
+        // Optional site shell; see uses_site_shell().
         add_filter('template_include', array($this, 'template_include'), 100);
         add_filter('body_class', array($this, 'body_class'));
         add_action('wp_enqueue_scripts', array($this, 'enqueue_page_assets'), 20);
@@ -102,8 +102,17 @@ class FIDES_Interop_Matrix {
         return $post && has_shortcode((string) $post->post_content, 'fides_interop_matrix') ? $post : null;
     }
 
+    /**
+     * Off by default so the active theme keeps its own header, navigation and
+     * footer. Return true from the filter to use the FIDES site shell instead.
+     */
+    private function uses_site_shell() {
+        return $this->matrix_page() && class_exists('Fides_DS_Site_Shell')
+            && (bool) apply_filters('fides_interop_matrix_use_site_shell', false, (int) get_queried_object_id());
+    }
+
     public function template_include($template) {
-        if (!$this->matrix_page() || !class_exists('Fides_DS_Site_Shell')) {
+        if (!$this->uses_site_shell()) {
             return $template;
         }
         $shell = WP_PLUGIN_DIR . '/fides-community-tools-tiles/templates/site-shell.php';
@@ -111,7 +120,7 @@ class FIDES_Interop_Matrix {
     }
 
     public function body_class($classes) {
-        if ($this->matrix_page() && class_exists('Fides_DS_Site_Shell')) {
+        if ($this->uses_site_shell()) {
             $classes[] = 'fides-ds-shell-body';
         }
         return $classes;
