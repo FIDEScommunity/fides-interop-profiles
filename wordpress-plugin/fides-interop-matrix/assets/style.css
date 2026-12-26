@@ -168,3 +168,12 @@ html.fides-ip-locked { overflow: hidden; }
 .fides-ip .fides-ip__table th,
 .fides-ip .fides-ip__table td { overflow-wrap: anywhere; hyphens: auto; }
 .fides-ip .fides-ip__table th .fides-ds-term { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.fides-ip .fides-ip__footnote { margin: 0; color: var(--ip-muted); font-size: 0.875rem; line-height: 1.3125rem; }
+
+/* Converted page: one white frame from the header down to the footer, the editorial text below the comparison. */
+.fides-interop-frame { background: #fff; margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 48px; }
+.fides-interop-frame .fides-interop-editorial { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: 8px 20px 0; color: #1e293b; font-size: 16px; line-height: 1.6; }
+.fides-interop-frame .fides-interop-editorial h2 { margin: 32px 0 16px; color: #0f172a; font-size: 24px; line-height: 1.3; scroll-margin-top: 112px; }
+.fides-interop-frame .fides-interop-editorial h3 { margin: 24px 0 12px; color: #0f172a; font-size: 19px; line-height: 1.35; }
+.fides-interop-frame .fides-interop-editorial p { margin: 0 0 16px; }
+.fides-interop-frame .fides-interop-editorial a { color: #0b5ed7; text-decoration: underline; overflow-wrap: anywhere; }

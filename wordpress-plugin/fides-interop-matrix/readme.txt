@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,12 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.5.2 =
+* New shortcode attribute `learn`: an existing Learn more destination stays in charge of the button.
+* New shortcode attribute `about="note"` for pages with their own "About the comparison" text.
+* While no catalog address is saved, the catalog links stay on this site.
+* White page frame and editorial styling for converted pages.
 
 = 1.5.1 =
 * Keep the theme header and footer by default. The FIDES site shell is now opt-in per site through a filter.

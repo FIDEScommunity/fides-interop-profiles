@@ -196,11 +196,15 @@ final class FIDES_Interop_View {
     <li><?php echo self::icon('unknown'); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e('Not provided', $d); ?></li>
   </ul>
         <?php echo $this->table($profiles, $selected, $args['catalog_urls']); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+        <?php if (($args['about'] ?? '') === 'note') : // The page has its own heading and repository link. ?>
+  <p class="fides-ip__footnote"><?php esc_html_e('Support may depend on specific conditions. Open ⓘ for details or read the profile specification.', $d); ?></p>
+        <?php else : ?>
   <section class="fides-ip__about" aria-labelledby="fides-ip-about-title">
     <h2 id="fides-ip-about-title"><?php esc_html_e('About the comparison', $d); ?></h2>
     <p><?php esc_html_e('Support may depend on specific conditions. Open ⓘ for details or read the profile specification.', $d); ?></p>
     <p><a href="<?php echo esc_url(self::REPOSITORY_URL); ?>" target="_blank" rel="noopener"><?php esc_html_e('View the GitHub repository', $d); ?><span aria-hidden="true"> ↗</span><span class="fides-ds-visually-hidden"> <?php esc_html_e('(opens in a new tab)', $d); ?></span></a></p>
   </section>
+        <?php endif; ?>
 
   <dialog class="fides-ip-dialog" data-ip-dialog aria-labelledby="fides-ip-dialog-title">
     <div class="fides-ip-dialog__head">

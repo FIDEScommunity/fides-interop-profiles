@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.5.1
+ * Version: 1.5.2
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.5.1');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.5.2');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';
@@ -174,6 +174,14 @@ class FIDES_Interop_Matrix {
         return $page && $page->post_status === 'publish' ? (string) get_permalink($page) : '';
     }
 
+    /** Catalog overview of this site while no address is saved, else the public FIDES address. */
+    private function default_catalog_url($slug) {
+        $local = $this->site_page('/ecosystem-explorer/' . $slug . '/');
+        return $local !== ''
+            ? $local . '?profile={profile}'
+            : 'https://fides.community/ecosystem-explorer/' . $slug . '/?profile={profile}';
+    }
+
     private function learn_url() {
         return (string) apply_filters('fides_interop_matrix_learn_url', $this->site_page(self::LEARN_PATH));
     }
@@ -231,6 +239,8 @@ class FIDES_Interop_Matrix {
             'theme' => 'fides', // fides, light, or dark
             'title' => '',
             'intro' => '',
+            'learn' => '', // Destination of the Learn more button; an editor's choice wins over the default page
+            'about' => '', // "note" when the page already has its own "About the comparison" text
         ), $atts, 'fides_interop_matrix');
 
         // Validate theme against whitelist
@@ -257,7 +267,10 @@ class FIDES_Interop_Matrix {
 
         // A page that still carries its own Learn more link keeps that one, so it never shows twice.
         $post = $this->matrix_page();
-        $own_link = strpos($content . ($post ? $post->post_content : ''), trim(self::LEARN_PATH, '/')) !== false;
+        // The shortcode tag itself does not count: its learn attribute feeds the button.
+        $body = preg_replace('/\[fides_interop_matrix\b[^\]]*\]/', '', $post ? $post->post_content : '');
+        $own_link = strpos($content . $body, trim(self::LEARN_PATH, '/')) !== false;
+        $learn = trim((string) $atts['learn']);
 
         $view = new FIDES_Interop_View();
         return $view->render($profiles, array(
@@ -266,12 +279,13 @@ class FIDES_Interop_Matrix {
             'stale' => $data['stale'],
             'theme' => $theme,
             'vocabulary' => FIDES_Interop_Data::vocabulary(),
-            'learn_url' => $own_link ? '' : $this->learn_url(),
+            'learn_url' => $learn !== '' ? $learn : ($own_link ? '' : $this->learn_url()),
+            'about' => $atts['about'],
             'tools_url' => $this->tools_url(),
             'catalog_urls' => array(
-                'personalWallets' => get_option('fides_interop_personal_wallets_url', 'https://fides.community/community-tools/personal-wallets/?profile={profile}'),
-                'businessWallets' => get_option('fides_interop_business_wallets_url', 'https://fides.community/community-tools/organizational-wallets/?profile={profile}'),
-                'relyingParties' => get_option('fides_interop_relying_parties_url', 'https://fides.community/community-tools/relying-party-catalog/?profile={profile}'),
+                'personalWallets' => get_option('fides_interop_personal_wallets_url', $this->default_catalog_url('personal-wallets')),
+                'businessWallets' => get_option('fides_interop_business_wallets_url', $this->default_catalog_url('organizational-wallets')),
+                'relyingParties' => get_option('fides_interop_relying_parties_url', $this->default_catalog_url('relying-party-catalog')),
             ),
         ));
     }
@@ -313,19 +327,19 @@ class FIDES_Interop_Matrix {
         register_setting('fides_interop_matrix_settings', 'fides_interop_personal_wallets_url', array(
             'type' => 'string',
             'sanitize_callback' => array($this, 'sanitize_catalog_url'),
-            'default' => 'https://fides.community/community-tools/personal-wallets/?profile={profile}',
+            'default' => $this->default_catalog_url('personal-wallets'),
         ));
         
         register_setting('fides_interop_matrix_settings', 'fides_interop_business_wallets_url', array(
             'type' => 'string',
             'sanitize_callback' => array($this, 'sanitize_catalog_url'),
-            'default' => 'https://fides.community/community-tools/organizational-wallets/?profile={profile}',
+            'default' => $this->default_catalog_url('organizational-wallets'),
         ));
         
         register_setting('fides_interop_matrix_settings', 'fides_interop_relying_parties_url', array(
             'type' => 'string',
             'sanitize_callback' => array($this, 'sanitize_catalog_url'),
-            'default' => 'https://fides.community/community-tools/relying-party-catalog/?profile={profile}',
+            'default' => $this->default_catalog_url('relying-party-catalog'),
         ));
         
         add_settings_section(
@@ -341,7 +355,7 @@ class FIDES_Interop_Matrix {
             array($this, 'render_url_field'),
             'fides-interop-matrix',
             'fides_interop_catalog_urls',
-            array('field' => 'fides_interop_personal_wallets_url', 'placeholder' => 'https://fides.community/community-tools/personal-wallets/?profile={profile}')
+            array('field' => 'fides_interop_personal_wallets_url', 'placeholder' => $this->default_catalog_url('personal-wallets'))
         );
         
         add_settings_field(
@@ -350,7 +364,7 @@ class FIDES_Interop_Matrix {
             array($this, 'render_url_field'),
             'fides-interop-matrix',
             'fides_interop_catalog_urls',
-            array('field' => 'fides_interop_business_wallets_url', 'placeholder' => 'https://fides.community/community-tools/organizational-wallets/?profile={profile}')
+            array('field' => 'fides_interop_business_wallets_url', 'placeholder' => $this->default_catalog_url('organizational-wallets'))
         );
         
         add_settings_field(
@@ -359,7 +373,7 @@ class FIDES_Interop_Matrix {
             array($this, 'render_url_field'),
             'fides-interop-matrix',
             'fides_interop_catalog_urls',
-            array('field' => 'fides_interop_relying_parties_url', 'placeholder' => 'https://fides.community/community-tools/relying-party-catalog/?profile={profile}')
+            array('field' => 'fides_interop_relying_parties_url', 'placeholder' => $this->default_catalog_url('relying-party-catalog'))
         );
     }
     
