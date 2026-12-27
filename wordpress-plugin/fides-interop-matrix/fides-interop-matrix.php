@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Interop Profile Matrix
  * Plugin URI: https://fides.community
  * Description: Compare interoperability profiles (DIIP, EUDI Wallet ARF, HAIP, Swiyu)
- * Version: 1.5.3
+ * Version: 1.5.4
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_INTEROP_MATRIX_VERSION', '1.5.3');
+define('FIDES_INTEROP_MATRIX_VERSION', '1.5.4');
 
 require_once __DIR__ . '/includes/class-fides-interop-data.php';
 require_once __DIR__ . '/includes/class-fides-interop-view.php';
@@ -272,6 +272,27 @@ class FIDES_Interop_Matrix {
         $own_link = strpos($content . $body, trim(self::LEARN_PATH, '/')) !== false;
         $learn = trim((string) $atts['learn']);
 
+        if (class_exists('Fides_Catalog_Closing')) {
+            Fides_Catalog_Closing::register('interop', array(
+                'title'        => 'Contribute to this comparison',
+                'about_title'  => 'About this comparison',
+                'anchor'       => 'help-us-make-the-catalog-better',
+                'about_anchor' => 'about-the-comparison',
+                'external'     => true,
+            ));
+            Fides_Catalog_Closing::set_actions('interop', array(
+                array(
+                    'url'      => FIDES_Interop_View::REPOSITORY_URL,
+                    'label'    => 'Contribute on GitHub',
+                    'external' => '1',
+                ),
+            ));
+        }
+        $about = $atts['about'];
+        if (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('about', 'interop')) {
+            $about = 'note';
+        }
+
         $view = new FIDES_Interop_View();
         return $view->render($profiles, array(
             'title' => $this->title_text($atts['title']),
@@ -280,7 +301,7 @@ class FIDES_Interop_Matrix {
             'theme' => $theme,
             'vocabulary' => FIDES_Interop_Data::vocabulary(),
             'learn_url' => $learn !== '' ? $learn : ($own_link ? '' : $this->learn_url()),
-            'about' => $atts['about'],
+            'about' => $about,
             'tools_url' => $this->tools_url(),
             'catalog_urls' => array(
                 'personalWallets' => get_option('fides_interop_personal_wallets_url', $this->default_catalog_url('personal-wallets')),

@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: fides, interoperability, profiles, comparison, matrix, diip, haip
 Requires at least: 5.0
 Tested up to: 6.4
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -69,6 +69,9 @@ Yes, the plugin includes a local fallback for optimal performance and reliabilit
 3. Capability detail with tooltip
 
 == Changelog ==
+
+= 1.5.4 =
+* [fides_catalog_contribute catalog="interop"] supplies the GitHub contribution card. [fides_catalog_about catalog="interop"] replaces the plugin About section and keeps the footnote under the comparison.
 
 = 1.5.3 =
 * The default Learn more destination is the Learn page about credential formats and interoperability. An editor-chosen destination stays in charge.
