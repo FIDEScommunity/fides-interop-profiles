@@ -1,0 +1,6 @@
+/* Profile values linked from the catalog pages to Interop Profiles. */
+.fides-interop-ref { white-space: nowrap; }
+.fides-ds.fides-cx .fides-interop-ref a.fides-interop-link { color: var(--cx-link, #0848a3) !important; font-weight: inherit; text-decoration: underline; text-underline-offset: 2px; border: 0; }
+.fides-ds.fides-cx .fides-interop-ref a.fides-interop-link:hover { text-decoration-thickness: 2px; }
+.fides-ds.fides-cx .fides-interop-ref a.fides-interop-link:focus-visible { outline: 2px solid var(--cx-link, #0848a3); outline-offset: 2px; }
+.fides-ds.fides-cx .fides-interop-ref .fides-cx-info { margin: -8px -6px -8px 0; vertical-align: middle; }
