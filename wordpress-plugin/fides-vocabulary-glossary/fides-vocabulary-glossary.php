@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Vocabulary Glossary
  * Description: Browse the FIDES community glossary with search, alphabetical navigation, and detail modals. When fides_catalog_ssr_enabled is on (FIDES Community Tools Tiles ≥ 1.6.3), emits server-rendered listing and per-term SEO for indexable glossary pages.
- * Version: 1.1.18
+ * Version: 1.1.19
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -13,7 +13,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_VOCABULARY_GLOSSARY_VERSION', '1.1.18');
+define('FIDES_VOCABULARY_GLOSSARY_VERSION', '1.1.19');
 
 const FIDES_VOCABULARY_GLOSSARY_SETTINGS_GROUP = 'fides_vocabulary_glossary_settings';
 const FIDES_VOCABULARY_GLOSSARY_DEFAULT_SUGGEST_EMAIL = 'glossary@fides.community';
@@ -41,6 +41,10 @@ class Fides_Vocabulary_Glossary {
         $this->plugin_url = plugin_dir_url(__FILE__);
         add_shortcode('fides_vocabulary_glossary', array($this, 'render_shortcode'));
         add_action('wp_enqueue_scripts', array($this, 'register_assets'));
+        // Run before a page-slug or WPML redirect that would drop ?term=.
+        add_action('plugins_loaded', array($this, 'redirect_legacy_glossary_path'), 0);
+        add_action('init', array($this, 'redirect_legacy_glossary_path'), 0);
+        add_action('template_redirect', array($this, 'redirect_term_alias'), 0);
         add_action('admin_menu', array($this, 'register_admin_menu'));
         add_action('admin_init', array($this, 'register_plugin_settings'));
     }
@@ -352,6 +356,114 @@ class Fides_Vocabulary_Glossary {
             $columns,
             $initial_html
         );
+    }
+
+    /**
+     * Old glossary addresses such as /glossary/?term=openid4vp must keep the query.
+     * A redirect that drops the query lands on the listing and loses the selected term.
+     * Other parameters, including campaign parameters, stay on the destination.
+     */
+    public function redirect_legacy_glossary_path(): void {
+        if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || (defined('WP_CLI') && WP_CLI)) {
+            return;
+        }
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $request = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+        $path    = (string) wp_parse_url($request, PHP_URL_PATH);
+        if ($path === '') {
+            return;
+        }
+        $normalized = untrailingslashit($path);
+        $home_path  = untrailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH));
+        $relative   = $normalized;
+        if ($home_path !== '' && $home_path !== '/' && strpos($normalized, $home_path) === 0) {
+            $relative = untrailingslashit(substr($normalized, strlen($home_path)));
+            if ($relative === '') {
+                $relative = '/';
+            }
+        }
+        $lang = '';
+        if ($relative === '/glossary') {
+            // Current address.
+        } elseif (preg_match('#^/([a-z]{2})/glossary$#', $relative, $match)) {
+            $lang = $match[1];
+        } else {
+            return;
+        }
+        $catalog = Fides_Vocabulary_Glossary_SSR::catalog_path();
+        if (untrailingslashit($catalog) === '/glossary') {
+            return;
+        }
+        $done   = true;
+        $target = $lang !== '' ? home_url('/' . $lang . $catalog) : home_url($catalog);
+        $query  = isset($_SERVER['QUERY_STRING']) ? (string) wp_unslash($_SERVER['QUERY_STRING']) : '';
+        if ($query !== '') {
+            $target .= (strpos($target, '?') === false ? '?' : '&') . $query;
+        }
+        wp_safe_redirect($target, 301);
+        exit;
+    }
+
+    /**
+     * A term id that differs only by case, or that matches one term key or name, goes to the canonical ?term= id.
+     * Unknown ids stay on the listing.
+     */
+    public function redirect_term_alias(): void {
+        if (is_admin() || ! isset($_GET['term'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            return;
+        }
+        $request = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+        $path    = untrailingslashit((string) wp_parse_url($request, PHP_URL_PATH));
+        $catalog = untrailingslashit(Fides_Vocabulary_Glossary_SSR::catalog_path());
+        $on_catalog = $path === $catalog || substr($path, -strlen($catalog)) === $catalog;
+        if (! $on_catalog && $path !== '/glossary' && ! preg_match('#/[a-z]{2}/glossary$#', $path)) {
+            return;
+        }
+        $raw = sanitize_text_field(wp_unslash((string) $_GET['term'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ($raw === '' || ! class_exists('Fides_Catalog_Source')) {
+            return;
+        }
+        $source = Fides_Catalog_Source::for('vocabulary');
+        if (! $source) {
+            return;
+        }
+        if ($source->find_by_id($raw)) {
+            return;
+        }
+        $match = null;
+        $needle = strtolower($raw);
+        foreach ($source->all() as $item) {
+            if (! is_array($item) || empty($item['id'])) {
+                continue;
+            }
+            $id = (string) $item['id'];
+            $key = isset($item['key']) ? (string) $item['key'] : '';
+            $name = isset($item['name']) ? (string) $item['name'] : '';
+            if (strtolower($id) === $needle || strtolower($key) === $needle || strtolower($name) === $needle) {
+                if ($match !== null) {
+                    return;
+                }
+                $match = $item;
+            }
+        }
+        if (! is_array($match)) {
+            return;
+        }
+        $url = Fides_Catalog_Registry::detail_url_for('vocabulary', $match);
+        if (! is_string($url) || $url === '') {
+            return;
+        }
+        foreach ($_GET as $key => $value) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if ($key === 'term' || ! is_string($value)) {
+                continue;
+            }
+            $url = add_query_arg($key, $value, $url);
+        }
+        wp_safe_redirect($url, 301);
+        exit;
     }
 }
 
