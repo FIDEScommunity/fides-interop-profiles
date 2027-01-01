@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Vocabulary Glossary
  * Description: Browse the FIDES community glossary with search, alphabetical navigation, and detail modals. When fides_catalog_ssr_enabled is on (FIDES Community Tools Tiles ≥ 1.6.3), emits server-rendered listing and per-term SEO for indexable glossary pages.
- * Version: 1.1.19
+ * Version: 1.1.20
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -13,7 +13,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_VOCABULARY_GLOSSARY_VERSION', '1.1.19');
+define('FIDES_VOCABULARY_GLOSSARY_VERSION', '1.1.20');
 
 const FIDES_VOCABULARY_GLOSSARY_SETTINGS_GROUP = 'fides_vocabulary_glossary_settings';
 const FIDES_VOCABULARY_GLOSSARY_DEFAULT_SUGGEST_EMAIL = 'glossary@fides.community';
@@ -362,6 +362,10 @@ class Fides_Vocabulary_Glossary {
      * Old glossary addresses such as /glossary/?term=openid4vp must keep the query.
      * A redirect that drops the query lands on the listing and loses the selected term.
      * Other parameters, including campaign parameters, stay on the destination.
+     *
+     * When WPML hides the default-language directory, /{default}/glossary/ is the
+     * same old address and goes to the unprefixed glossary page. Other language
+     * prefixes are left unchanged.
      */
     public function redirect_legacy_glossary_path(): void {
         if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || (defined('WP_CLI') && WP_CLI)) {
@@ -385,12 +389,7 @@ class Fides_Vocabulary_Glossary {
                 $relative = '/';
             }
         }
-        $lang = '';
-        if ($relative === '/glossary') {
-            // Current address.
-        } elseif (preg_match('#^/([a-z]{2})/glossary$#', $relative, $match)) {
-            $lang = $match[1];
-        } else {
+        if ($relative !== '/glossary' && $relative !== $this->default_language_glossary_path()) {
             return;
         }
         $catalog = Fides_Vocabulary_Glossary_SSR::catalog_path();
@@ -398,13 +397,36 @@ class Fides_Vocabulary_Glossary {
             return;
         }
         $done   = true;
-        $target = $lang !== '' ? home_url('/' . $lang . $catalog) : home_url($catalog);
+        $target = home_url($catalog);
         $query  = isset($_SERVER['QUERY_STRING']) ? (string) wp_unslash($_SERVER['QUERY_STRING']) : '';
         if ($query !== '') {
             $target .= (strpos($target, '?') === false ? '?' : '&') . $query;
         }
+        $target_path = untrailingslashit((string) wp_parse_url($target, PHP_URL_PATH));
+        if ($target_path === $normalized) {
+            return;
+        }
         wp_safe_redirect($target, 301);
         exit;
+    }
+
+    /**
+     * /{default}/glossary when WPML hides the default-language directory.
+     * Returns an empty string when that prefix should not be redirected.
+     */
+    private function default_language_glossary_path(): string {
+        $settings = get_option('icl_sitepress_settings');
+        if (! is_array($settings) || empty($settings['default_language']) || ! is_string($settings['default_language'])) {
+            return '';
+        }
+        if (! empty($settings['urls']['directory_for_default_language'])) {
+            return '';
+        }
+        $code = strtolower($settings['default_language']);
+        if (! preg_match('/^[a-z]{2}$/', $code)) {
+            return '';
+        }
+        return '/' . $code . '/glossary';
     }
 
     /**
