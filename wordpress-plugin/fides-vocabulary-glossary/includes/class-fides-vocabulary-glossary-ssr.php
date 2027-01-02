@@ -186,11 +186,35 @@ if (! class_exists('Fides_Vocabulary_Glossary_SSR')) {
             }
 
             /**
+             * The glossary page already uses the term name as its H1. The hidden
+             * fallback keeps the definition and uses an H2 so the document has one H1.
+             */
+            protected function build_detail_block(Fides_Catalog_Source $source): string {
+                $html = parent::build_detail_block($source);
+                if ($html === '') {
+                    return '';
+                }
+                if (class_exists('Fides_DS_Glossary_Page') && Fides_DS_Glossary_Page::is_glossary_page()) {
+                    $html = preg_replace('/<h1(\s[^>]*)?>/i', '<h2$1>', $html, 1);
+                    $html = preg_replace('/<\/h1>/i', '</h2>', $html, 1);
+                }
+                return is_string($html) ? $html : '';
+            }
+
+            /**
              * Alphabetical multi-column listing for crawlers and no-JS users.
+             * A resolved term URL omits this list: the definition is the page.
              *
              * @param array<int, array<string, mixed>> $items
              */
             protected function build_listing_block(array $items, int $total_count): string {
+                if ($this->current_detail_id() !== '' && class_exists('Fides_Catalog_Source')) {
+                    $source = Fides_Catalog_Source::for($this->type());
+                    $item   = $source ? $source->find_by_id($this->current_detail_id()) : null;
+                    if (is_array($item)) {
+                        return '';
+                    }
+                }
                 if (empty($items)) {
                     return '';
                 }
