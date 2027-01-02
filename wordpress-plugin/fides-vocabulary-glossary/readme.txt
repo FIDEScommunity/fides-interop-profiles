@@ -4,7 +4,7 @@ Tags: fides, glossary, vocabulary, verifiable credentials, eudi
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.20
+Stable tag: 1.1.21
 License: Apache-2.0
 
 Browse the FIDES community glossary with search, A–Z navigation, detail modals, and SEO-friendly term pages.
@@ -26,6 +26,9 @@ Requires **FIDES Community Tools Tiles ≥ 1.6.3** for SSR/SEO (master switch `f
 5. Enable catalog SSR in Settings → FIDES Catalog SEO
 
 == Changelog ==
+
+= 1.1.21 =
+* Shared catalog UI library synced with FIDES Community Tools Tiles (outbound utm_source on modal links and newer modal code).
 
 = 1.1.20 =
 * /en/glossary/ redirects to the unprefixed glossary page when English is the default language, and keeps ?term= and other query parameters.
